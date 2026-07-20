@@ -1,0 +1,1856 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎮</text></svg>">
+    <title>Le Grand Hub Interactif des Jeux TV </title>
+    <style>
+        :root {
+            --bg-color: #0b0f19;
+            --sidebar-color: #151f32;
+            --card-color: #1e293b;
+            --primary-gradient: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            --border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+            --glow-color: rgba(139, 92, 246, 0.4);
+            --accent-cyan: #06b6d4;
+            --accent-green: #10b981;
+            --accent-red: #ef4444;
+            --accent-yellow: #f59e0b;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: #f8fafc;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 2rem 1rem;
+            overflow-x: hidden;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 2rem;
+            width: 100%;
+            max-width: 1350px;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: linear-gradient(to right, #38bdf8, #a855f7, #f43f5e);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        header p {
+            font-size: 1rem;
+            color: #94a3b8;
+        }
+
+        .profile-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--sidebar-color);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 1rem 2rem;
+            border-radius: 16px;
+            width: 100%;
+            max-width: 1350px;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .player-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .avatar-display {
+            font-size: 2.2rem;
+            background: rgba(255, 255, 255, 0.1);
+            width: 55px;
+            height: 55px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            border: 2px solid var(--accent-cyan);
+            flex-shrink: 0;
+        }
+
+        .player-details h3 {
+            font-size: 1.1rem;
+            color: #fff;
+        }
+
+        .player-details span {
+            color: var(--accent-cyan);
+            font-weight: bold;
+        }
+
+        .game-controls-bar {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .score-box {
+            font-size: 1.1rem;
+            font-weight: bold;
+            background: rgba(255,255,255,0.05);
+            padding: 0.5rem 1.2rem;
+            border-radius: 12px;
+            border: 1px dashed rgba(255,255,255,0.2);
+            text-align: center;
+        }
+
+        .control-btns-group {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .pause-btn {
+            background: rgba(245, 158, 11, 0.2);
+            border: 1px solid var(--accent-yellow);
+            color: #fcd34d;
+            padding: 0.5rem 1rem;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+
+        .pause-btn:hover {
+            background: var(--accent-yellow);
+            color: #0b0f19;
+        }
+
+        #profile-setup-overlay, #pause-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(11, 15, 25, 0.95);
+            z-index: 1000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(8px);
+            padding: 1rem;
+        }
+
+        .setup-card {
+            background: var(--sidebar-color);
+            padding: 2.5rem 1.5rem;
+            border-radius: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            width: 100%;
+            max-width: 480px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .setup-card h2 {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            color: #fff;
+        }
+
+        .setup-card input {
+            width: 100%;
+            padding: 0.9rem;
+            border-radius: 12px;
+            border: 2px solid rgba(255,255,255,0.1);
+            background: rgba(255,255,255,0.05);
+            color: #fff;
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+            text-align: center;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .setup-card input:focus {
+            border-color: var(--accent-cyan);
+        }
+
+        .avatar-selector {
+            display: flex;
+            justify-content: center;
+            gap: 0.8rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .avatar-option {
+            font-size: 1.8rem;
+            cursor: pointer;
+            width: 45px;
+            height: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            border: 2px solid transparent;
+            transition: all 0.2s;
+        }
+
+        .avatar-option:hover, .avatar-option.selected {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: var(--accent-cyan);
+            transform: scale(1.1);
+        }
+
+        .profile-list-container {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+            margin-bottom: 1.5rem;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+
+        .profile-item-select {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 0.8rem 1rem;
+            border-radius: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .profile-item-select:hover {
+            background: rgba(6, 182, 212, 0.15);
+            border-color: var(--accent-cyan);
+        }
+
+        .container {
+            display: grid;
+            grid-template-columns: 320px 1fr 300px;
+            gap: 1.5rem;
+            width: 100%;
+            max-width: 1350px;
+            min-height: 650px;
+            margin-bottom: 3rem;
+        }
+
+        .games-list {
+            background: var(--sidebar-color);
+            border-radius: 20px;
+            padding: 1rem;
+            overflow-y: auto;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+            max-height: 650px;
+        }
+
+        .game-btn {
+            background: transparent;
+            border: none;
+            color: #94a3b8;
+            padding: 0.7rem 1rem;
+            text-align: left;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .game-btn:hover, .game-btn.active {
+            background: rgba(255, 255, 255, 0.05);
+            color: #fff;
+            padding-left: 1.4rem;
+        }
+
+        .game-btn.active {
+            border-left: 4px solid var(--accent-cyan);
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .timer-badge {
+            font-size: 0.75rem;
+            background: rgba(239, 68, 68, 0.2);
+            color: #f87171;
+            padding: 0.15rem 0.4rem;
+            border-radius: 4px;
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            flex-shrink: 0;
+        }
+
+        .timer-container {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.1);
+            height: 8px;
+            border-radius: 4px;
+            margin-bottom: 1.5rem;
+            overflow: hidden;
+            display: none;
+        }
+
+        .timer-bar {
+            height: 100%;
+            width: 100%;
+            background: linear-gradient(to right, var(--accent-green), var(--accent-red));
+            transition: width 0.1s linear;
+        }
+
+        .console-wrapper {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            width: 100%;
+        }
+
+        .morph-console {
+            width: 100%;
+            max-width: 550px;
+            height: 550px;
+            background: var(--primary-gradient);
+            border-radius: var(--border-radius);
+            transition: all 0.8s cubic-bezier(0.68, -0.6, 0.32, 1.6);
+            box-shadow: 0 20px 50px var(--glow-color);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+            text-align: center;
+            position: relative;
+            border: 4px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .game-content {
+            opacity: 1;
+            transition: opacity 0.3s ease;
+            color: white;
+            z-index: 10;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            overflow-y: auto;
+        }
+
+        .game-content.fade-out {
+            opacity: 0;
+        }
+
+        .game-title {
+            font-size: 1.4rem;
+            font-weight: 800;
+            margin-bottom: 0.6rem;
+            text-shadow: 0 2px 5px rgba(0,0,0,0.4);
+        }
+
+        .game-description {
+            font-size: 0.88rem;
+            opacity: 0.95;
+            margin-bottom: 1rem;
+            line-height: 1.4;
+            max-width: 450px;
+        }
+
+        .round-indicator {
+            font-size: 0.8rem;
+            background: rgba(0, 0, 0, 0.3);
+            padding: 0.2rem 0.6rem;
+            border-radius: 20px;
+            margin-bottom: 0.6rem;
+            font-weight: bold;
+            letter-spacing: 0.5px;
+        }
+
+        .interactive-area {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+            align-items: center;
+        }
+
+        .option-btn {
+            background: rgba(255, 255, 255, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            color: white;
+            padding: 0.55rem 1rem;
+            border-radius: 10px;
+            cursor: pointer;
+            width: 90%;
+            font-weight: 600;
+            font-size: 0.88rem;
+            transition: all 0.2s ease;
+            text-align: left;
+        }
+
+        .option-btn:hover {
+            background: rgba(255, 255, 255, 0.35);
+            transform: translateY(-2px);
+        }
+
+        .input-text {
+            padding: 0.65rem 1rem;
+            border-radius: 10px;
+            border: none;
+            width: 85%;
+            text-align: center;
+            font-size: 1rem;
+            outline: none;
+            background: white;
+            color: #0b0f19;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            margin-bottom: 0.6rem;
+        }
+
+        .action-btn {
+            background: white;
+            color: #0b0f19;
+            border: none;
+            padding: 0.65rem 1.5rem;
+            border-radius: 50px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.25);
+            transition: transform 0.2s, background-color 0.2s;
+        }
+
+        .action-btn:hover {
+            transform: scale(1.05);
+            background: #f1f5f9;
+        }
+
+        .feedback {
+            font-size: 0.95rem;
+            font-weight: bold;
+            margin-top: 0.6rem;
+            min-height: 1.4rem;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .leaderboard {
+            background: var(--sidebar-color);
+            border-radius: 20px;
+            padding: 1.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            flex-direction: column;
+            max-height: 650px;
+        }
+
+        .leaderboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            padding-bottom: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .leaderboard h2 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--accent-cyan);
+        }
+
+        .delete-my-score-btn {
+            background: rgba(239, 68, 68, 0.15);
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            color: #fca5a5;
+            padding: 0.25rem 0.6rem;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .delete-my-score-btn:hover {
+            background: var(--accent-red);
+            color: #fff;
+        }
+
+        .leaderboard-list {
+            list-style: none;
+            overflow-y: auto;
+            flex-grow: 1;
+        }
+
+        .leaderboard-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.6rem 0.5rem;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            font-size: 0.95rem;
+        }
+
+        .leaderboard-item:nth-child(1) {
+            color: var(--accent-yellow);
+            font-weight: bold;
+        }
+
+        .wheel-container {
+            width: 100px;
+            height: 100px;
+            border: 4px solid white;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: bold;
+            transition: transform 3s cubic-bezier(0.1, 0.8, 0.3, 1);
+            background: conic-gradient(#ef4444 0% 25%, #3b82f6 25% 50%, #10b981 50% 75%, #f59e0b 75% 100%);
+            margin-bottom: 0.6rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+        }
+
+        .plaquette-container {
+            display: flex;
+            gap: 0.4rem;
+            margin-bottom: 0.6rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .plaquette {
+            background: #f1f5f9;
+            color: #0f172a;
+            font-weight: 800;
+            font-size: 1rem;
+            width: 35px;
+            height: 35px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 6px;
+            border-bottom: 3px solid #cbd5e1;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+        }
+
+        .plaquette.target {
+            background: var(--accent-yellow);
+            color: #1e293b;
+            border-bottom: 3px solid #d97706;
+            width: auto;
+            padding: 0 0.8rem;
+        }
+
+        .slam-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 35px);
+            gap: 5px;
+            margin-bottom: 0.6rem;
+            justify-content: center;
+        }
+
+        .slam-cell {
+            width: 35px;
+            height: 35px;
+            background: white;
+            color: black;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 6px;
+            box-shadow: 0 3px 6px rgba(0,0,0,0.15);
+        }
+
+        #notification-container {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            width: 320px;
+            max-width: calc(100vw - 40px);
+        }
+
+        .toast {
+            background: var(--sidebar-color);
+            border-left: 5px solid var(--accent-cyan);
+            border-radius: 10px;
+            padding: 1rem;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+            color: #fff;
+            display: flex;
+            flex-direction: column;
+            gap: 0.3rem;
+            transform: translateX(120%);
+            animation: slideIn 0.3s forwards cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+        }
+
+        @keyframes slideIn {
+            to { transform: translateX(0); }
+        }
+
+        .toast.success { border-left-color: var(--accent-green); }
+        .toast.error { border-left-color: var(--accent-red); }
+        .toast.warning { border-left-color: var(--accent-yellow); }
+
+        .toast-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: bold;
+            font-size: 0.95rem;
+        }
+
+        .toast-body {
+            font-size: 0.85rem;
+            color: #cbd5e1;
+            line-height: 1.4;
+        }
+
+        .toast-progress {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            height: 3px;
+            background: rgba(255, 255, 255, 0.3);
+            width: 100%;
+            animation: progress linear forwards;
+        }
+
+        @keyframes progress {
+            to { width: 0; }
+        }
+
+        footer {
+            margin-top: auto;
+            width: 100%;
+            max-width: 1350px;
+            text-align: center;
+            padding: 2rem 1rem 1rem 1rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            font-size: 0.9rem;
+            color: #64748b;
+            line-height: 1.6;
+        }
+
+        footer strong {
+            color: #94a3b8;
+        }
+
+        @media (max-width: 1024px) {
+            .container {
+                grid-template-columns: 1fr 1fr;
+            }
+            .console-wrapper {
+                grid-column: span 2;
+                order: -1;
+            }
+            .games-list, .leaderboard {
+                max-height: 400px;
+            }
+        }
+
+        @media (max-width: 680px) {
+            body { padding: 1rem 0.5rem; }
+            header h1 { font-size: 1.8rem; }
+            .profile-bar { flex-direction: column; align-items: stretch; padding: 1rem; }
+            .player-info { justify-content: center; }
+            .score-box { width: 100%; }
+            .container { grid-template-columns: 1fr; gap: 1rem; }
+            .console-wrapper { grid-column: span 1; }
+            .morph-console { height: auto; min-height: 450px; padding: 1.5rem 1rem; border-radius: 20px; }
+            .game-title { font-size: 1.3rem; }
+            .games-list, .leaderboard { max-height: 300px; }
+            .avatar-option { width: 40px; height: 40px; font-size: 1.5rem; }
+        }
+
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.2); border-radius: 3px; }
+    </style>
+</head>
+<body>
+
+    <div id="notification-container"></div>
+
+    <!-- Fenêtre modale de configuration du profil / Gestion des profils existants -->
+    <div id="profile-setup-overlay" style="display: none;">
+        <div class="setup-card" id="setup-card-content">
+            <!-- Dynamiquement généré par JS -->
+        </div>
+    </div>
+
+    <!-- Fenêtre modale de Pause / Menu de Sortie -->
+    <div id="pause-overlay" style="display: none;">
+        <div class="setup-card">
+            <h2>⏸️ Partie en Pause</h2>
+            <p style="font-size: 0.9rem; color: #94a3b8; margin-bottom: 1.5rem;">Que souhaitez-vous faire ?</p>
+            <button class="action-btn" style="width: 100%; margin-bottom: 0.8rem; background: var(--accent-cyan); color: #0b0f19;" onclick="resumeGame()">Reprendre la partie</button>
+            <button class="action-btn" style="width: 100%; margin-bottom: 0.8rem; background: rgba(239, 68, 68, 0.2); color: #fca5a5; border: 1px solid var(--accent-red);" onclick="quitToHome()">Quitter vers l'accueil (Créer / Changer de profil)</button>
+            <button class="action-btn" style="background: rgba(255,255,255,0.1); color: white; width: 100%;" onclick="resumeGame()">Fermer</button>
+        </div>
+    </div>
+
+    <header>
+        <h1>Le Hub des Jeux TV</h1>
+        <p>Enchaînez les bonnes réponses. Une seule erreur et c'est l'élimination !</p>
+    </header>
+
+    <div class="profile-bar">
+        <div class="player-info">
+            <div class="avatar-display" id="avatar-display">👤</div>
+            <div class="player-details">
+                <h3 id="username-display">Joueur</h3>
+                <span id="current-game-badge">Jeu Actuel</span>
+            </div>
+        </div>
+        <div class="game-controls-bar">
+            <div class="control-btns-group">
+                <button class="pause-btn" onclick="openPauseMenu()" title="Mettre le jeu en pause ou quitter">⏸️ Pause</button>
+            </div>
+        </div>
+        <div class="score-box">
+            Score Session : <span id="global-score">0</span> pts
+        </div>
+    </div>
+
+    <div class="container">
+        
+        <aside class="games-list">
+            <button class="game-btn active" onclick="selectGame('coups-midi')">Les 12 Coups de Midi</button>
+            <button class="game-btn" onclick="selectGame('millions')">Qui veut gagner des millions ?</button>
+            <button class="game-btn" onclick="selectGame('grand-concours')">Le Grand Concours</button>
+            <button class="game-btn" onclick="selectGame('roue-fortune')">La Roue de la Fortune</button>
+            <button class="game-btn" onclick="selectGame('noplp')">N’oubliez pas les paroles</button>
+            <button class="game-btn" onclick="selectGame('tlmvpsp')">Tout le monde veut prendre... <span class="timer-badge">⏱️</span></button>
+            <button class="game-btn" onclick="selectGame('chacun-tour')">Chacun son tour</button>
+            <button class="game-btn" onclick="selectGame('mot-de-passe')">Mot de passe <span class="timer-badge">⏱️</span></button>
+            <button class="game-btn" onclick="selectGame('logique')">100% Logique <span class="timer-badge">⏱️</span></button>
+            <button class="game-btn" onclick="selectGame('champion')">Questions pour un champion <span class="timer-badge">⏱️</span></button>
+            <button class="game-btn" onclick="selectGame('slam')">Slam <span class="timer-badge">⏱️</span></button>
+            <button class="game-btn" onclick="selectGame('duels-famille')">Duels en famille</button>
+            <button class="game-btn" onclick="selectGame('mille-euros')">Le Jeu des 1 000 euros</button>
+            <button class="game-btn" onclick="selectGame('carte-tresors')">La Carte aux trésors <span class="timer-badge">⏱️</span></button>
+            <button class="game-btn" onclick="selectGame('chiffres-lettres')">Des chiffres et des lettres <span class="timer-badge">⏱️</span></button>
+        </aside>
+
+        <main class="console-wrapper">
+            <div class="morph-console" id="console">
+                <div class="timer-container" id="game-timer-container">
+                    <div class="timer-bar" id="game-timer-bar"></div>
+                </div>
+                <div class="game-content" id="game-content"></div>
+            </div>
+        </main>
+
+        <aside class="leaderboard">
+            <div class="leaderboard-header">
+                <h2>🏆 Classement</h2>
+                <button class="delete-my-score-btn" onclick="deleteMyScore()" title="Effacer mon score sur ce jeu">Effacer mon score</button>
+            </div>
+            <ul class="leaderboard-list" id="leaderboard-list"></ul>
+        </aside>
+    </div>
+
+    <footer>
+        <p>© 2026 Chadrack Sumuna Temo — Tous droits réservés.</p>
+        <p style="font-size: 0.8rem; margin-top: 0.3rem; opacity: 0.8;">Ingénieur en conception des systèmes d'information et Analyste programmeur BDD génie logiciel</p>
+    </footer>
+
+    <script>
+        let currentPlayer = {
+            username: localStorage.getItem('hub_username') || "",
+            avatar: localStorage.getItem('hub_avatar') || "👤"
+        };
+
+        let sessionScore = 0;
+        let activeGame = localStorage.getItem('hub_activeGame') || 'coups-midi';
+        const totalQuestionsPerGame = 8;
+        let selectedAvatar = '👤';
+        
+        let timerInterval = null;
+        let timeLeft = 0;
+        let maxTime = 0;
+        let isPaused = false;
+
+        let currentRoundQuestions = [];
+        let currentQuestionIndex = 0; 
+
+        function notify(title, message, type = 'info', duration = 4000) {
+            const container = document.getElementById('notification-container');
+            if(!container) return;
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            
+            let icon = '🔔';
+            if (type === 'success') icon = '✅';
+            if (type === 'error') icon = '❌';
+            if (type === 'warning') icon = '⚠️';
+
+            toast.innerHTML = `
+                <div class="toast-header"><span>${icon} ${title}</span></div>
+                <div class="toast-body">${message}</div>
+                <div class="toast-progress" style="animation-duration: ${duration}ms"></div>
+            `;
+            container.appendChild(toast);
+
+            setTimeout(() => {
+                toast.style.animation = 'slideIn 0.3s reverse forwards';
+                toast.addEventListener('animationend', () => toast.remove());
+            }, duration);
+        }
+
+        function normalizeString(str) {
+            return str ? str.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim() : "";
+        }
+
+        // Fonction de calcul de similarité (Distance de Levenshtein convertie en pourcentage)
+        function getSimilarityPercentage(s1, s2) {
+            let longer = s1;
+            let shorter = s2;
+            if (s1.length < s2.length) {
+                longer = s2;
+                shorter = s1;
+            }
+            let longerLength = longer.length;
+            if (longerLength === 0) {
+                return 1.0;
+            }
+            return (longerLength - editDistance(longer, shorter)) / parseFloat(longerLength);
+        }
+
+        function editDistance(s1, s2) {
+            s1 = s1.toLowerCase();
+            s2 = s2.toLowerCase();
+            let costs = new Array();
+            for (let i = 0; i <= s1.length; i++) {
+                let lastValue = i;
+                for (let j = 0; j <= s2.length; j++) {
+                    if (i == 0)
+                        costs[j] = j;
+                    else {
+                        if (j > 0) {
+                            let newValue = costs[j - 1];
+                            if (s1.charAt(i - 1) != s2.charAt(j - 1))
+                                newValue = Math.min(Math.min(newValue, lastValue), costs[j]) + 1;
+                            costs[j - 1] = lastValue;
+                            lastValue = newValue;
+                        }
+                    }
+                }
+                if (s1.length > 0)
+                    costs[s2.length] = lastValue;
+            }
+            return costs[s2.length];
+        }
+
+        const gamesData = {
+            'coups-midi': {
+                title: "Les 12 Coups de Midi",
+                gradient: "linear-gradient(135deg, #f59e0b, #ef4444)",
+                borderRadius: "50% 50% 50% 50% / 40% 40% 60% 60%",
+                glow: "rgba(245, 158, 11, 0.4)",
+                questions: [
+                    { hint: "Monument parisien de fer érigé pour l'exposition universelle de 1889.", answer: "tour eiffel" },
+                    { hint: "Pionnier de la théorie de l'évolution des espèces par la sélection naturelle.", answer: "charles darwin" },
+                    { hint: "Chef-d'œuvre absolu de Léonard de Vinci abrité au musée du Louvre.", answer: "la joconde" },
+                    { hint: "Commandant de la mission Apollo 11, premier marcheur lunaire.", answer: "neil armstrong" },
+                    { hint: "Célèbre cité lacustre italienne connue pour ses palais et ses gondoles.", answer: "venise" },
+                    { hint: "Majestueux fleuve d'Afrique berceau de la civilisation pharaonique.", answer: "le nil" },
+                    { hint: "Illustre fabuliste français du XVIIe siècle.", answer: "jean de la fontaine" },
+                    { hint: "Capitale exécutive et administrative de l'Afrique du Sud.", answer: "pretoria" }
+                ],
+                setupGame: function(container, qData) {
+                    container.innerHTML = `
+                        <p class="game-description">Devinez l'Étoile Mystérieuse !</p>
+                        <p style="font-size:0.85rem; margin-bottom: 10px; font-style:italic;">Indice : "${qData.hint}"</p>
+                        <input type="text" id="midi-input" class="input-text" placeholder="Proposez une réponse..." onkeydown="if(event.key === 'Enter') checkMidi('${qData.answer}')">
+                        <div class="interactive-area"><button class="action-btn" onclick="checkMidi('${qData.answer}')">Proposer</button></div>
+                        <div class="feedback" id="midi-feedback"></div>
+                    `;
+                }
+            },
+            'millions': {
+                title: "Qui veut gagner des millions ?",
+                gradient: "linear-gradient(135deg, #0f172a, #1e3a8a, #0284c7)",
+                borderRadius: "30% 70% 30% 70% / 50% 50% 50% 50%",
+                glow: "rgba(2, 132, 199, 0.5)",
+                questions: [
+                    { q: "Quel gaz constitue près de 78% de l'atmosphère terrestre ?", choices: ["Oxygène", "Azote", "Hydrogène", "Dioxyde de carbone"], correct: 1 },
+                    { q: "Quel est le plus grand désert chaud de la planète ?", choices: ["Le Kalahari", "Le Gobi", "Le Sahara", "Le Mojave"], correct: 2 },
+                    { q: "En quelle année s'est achevée la Seconde Guerre mondiale ?", choices: ["1944", "1945", "1946", "1950"], correct: 1 },
+                    { q: "Quel pays traverse l'équateur et le méridien de Greenwich simultanément ?", choices: ["Le Brésil", "Le Ghana", "Aucun", "L'Équateur"], correct: 2 },
+                    { q: "Quel compositeur a écrit le célèbre 'Boléro' ?", choices: ["Maurice Ravel", "Claude Debussy", "Georges Bizet", "Hector Berlioz"], correct: 0 },
+                    { q: "Quelle est la plus petite république indépendante du monde en superficie ?", choices: ["Monaco", "Liechtenstein", "Saint-Marin", "Vatican"], correct: 3 },
+                    { q: "Quel physicien a formulé la théorie de la relativité générale ?", choices: ["Isaac Newton", "Niels Bohr", "Albert Einstein", "Galilée"], correct: 2 },
+                    { q: "Combien de pattes possède une crevette ou un homard (crustacés décapodes) ?", choices: ["6", "8", "10", "12"], correct: 2 }
+                ],
+                setupGame: function(container, qData) {
+                    container.innerHTML = `
+                        <p class="game-description">${qData.q}</p>
+                        <div class="interactive-area">
+                            ${qData.choices.map((c, i) => `<button class="option-btn" onclick="answerMillion(${i === qData.correct})">${String.fromCharCode(65 + i)}) ${c}</button>`).join('')}
+                        </div>
+                        <div class="feedback" id="million-feedback"></div>
+                    `;
+                }
+            },
+            'grand-concours': {
+                title: "Le Grand Concours",
+                gradient: "linear-gradient(135deg, #1e1b4b, #4338ca)",
+                borderRadius: "20% 80% 20% 80% / 80% 20% 80% 20%",
+                glow: "rgba(67, 56, 202, 0.4)",
+                questions: [
+                    { q: "Quelle est la capitale politique de la Suisse ?", choices: ["Zurich", "Genève", "Berne"], correct: 2 },
+                    { q: "Quel auteur a écrit 'Le Petit Prince' ?", choices: ["Antoine de Saint-Exupéry", "Jules Verne", "Albert Camus"], correct: 0 },
+                    { q: "Quel instrument mesure la pression atmosphérique ?", choices: ["Thermomètre", "Baromètre", "Anémomètre"], correct: 1 },
+                    { q: "Dans quel pays trouve-t-on le site archéologique de Pétra ?", choices: ["La Jordanie", "L'Égypte", "La Syrie"], correct: 0 },
+                    { q: "Quel est l'océan le plus étendu du globe terrestre ?", choices: ["L'océan Atlantique", "L'océan Indien", "L'océan Pacifique"], correct: 2 },
+                    { q: "Quel peintre est le chef de file du mouvement impressionniste ?", choices: ["Claude Monet", "Paul Cézanne", "Édouard Manet"], correct: 0 },
+                    { q: "Combien de membres permanents composent le Conseil de sécurité de l'ONU ?", choices: ["3", "5", "10"], correct: 1 },
+                    { q: "Quelle est la langue officielle la plus parlée en Amérique du Sud ?", choices: ["L'anglais", "Le portugais", "L'espagnol"], correct: 2 }
+                ],
+                setupGame: function(container, qData) {
+                    container.innerHTML = `
+                        <p class="game-description">${qData.q}</p>
+                        <div class="interactive-area">
+                            ${qData.choices.map((c, i) => `<button class="option-btn" onclick="answerConcours(${i === qData.correct}, '${qData.choices[qData.correct]}')">${c}</button>`).join('')}
+                        </div>
+                        <div class="feedback" id="concours-feedback"></div>
+                    `;
+                }
+            },
+            'roue-fortune': {
+                title: "La Roue de la Fortune",
+                gradient: "linear-gradient(135deg, #10b981, #059669)",
+                borderRadius: "50% 50% 50% 50% / 50% 50% 50% 50%",
+                glow: "rgba(16, 185, 129, 0.4)",
+                questions: Array.from({length: 8}, (_, i) => ({ id: i })), 
+                setupGame: function(container, qData) {
+                    container.innerHTML = `
+                        <p class="game-description">Tentez d'obtenir le meilleur multiplicateur ! (Lancer ${currentQuestionIndex + 1}/${totalQuestionsPerGame})</p>
+                        <div class="wheel-container" id="wheel">⭐</div>
+                        <button class="action-btn" onclick="spinWheel()">Tourner la Roue !</button>
+                        <div class="feedback" id="wheel-feedback"></div>
+                    `;
+                }
+            },
+            'noplp': {
+                title: "N'oubliez pas les paroles",
+                gradient: "linear-gradient(135deg, #ec4899, #f43f5e)",
+                borderRadius: "40% 60% 50% 50% / 60% 40% 60% 40%",
+                glow: "rgba(236, 72, 153, 0.4)",
+                questions: [
+                    { q: "Les feuilles mortes se ramassent à la...", answer: "pelle" },
+                    { q: "Non, je ne regrette...", answer: "rien" },
+                    { q: "Je chante avec la voix, je danse avec les...", answer: "mains" },
+                    { q: "Sweet Caroline, good times never seemed so...", answer: "good" },
+                    { q: "Voyage, voyage, plus loin que la nuit et le...", answer: "jour" },
+                    { q: "Et c'est reparti, c'est mon...", answer: "lundi" },
+                    { q: "Pour que tu m'aimes...", answer: "encore" },
+                    { q: "L'envie d'avoir envie, l'envie de...", answer: "pouvoir" }
+                ],
+                setupGame: function(container, qData) {
+                    container.innerHTML = `
+                        <p class="game-description">Complétez les paroles manquantes !</p>
+                        <p style="font-size: 0.9rem; margin-bottom: 10px; font-style:italic;">"${qData.q}"</p>
+                        <input type="text" id="lyrics-input" class="input-text" placeholder="Entrez la suite..." onkeydown="if(event.key === 'Enter') checkLyrics('${qData.answer}')">
+                        <button class="action-btn" onclick="checkLyrics('${qData.answer}')">Bloquer les Paroles</button>
+                        <div class="feedback" id="lyrics-feedback"></div>
+                    `;
+                }
+            },
+            'tlmvpsp': {
+                title: "Tout le monde veut prendre sa place",
+                gradient: "linear-gradient(135deg, #a855f7, #6366f1)",
+                borderRadius: "15% 85% 15% 85% / 85% 15% 85% 15%",
+                glow: "rgba(168, 85, 247, 0.4)",
+                timer: 15,
+                questions: [
+                    { q: "Quel pays européen forme l'autre partie de l'île d'Hispaniola avec Haïti ?", choices: ["République Dominicaine", "Cuba", "Porto Rico"], correct: 0 },
+                    { q: "Quel célèbre détective créé par Arthur Conan Doyle habite au 221B Baker Street ?", choices: ["Hercule Poirot", "Sherlock Holmes", "Jules Maigret"], correct: 1 },
+                    { q: "Quel est l'art martial traditionnel japonais basé sur la voie de la souplesse ?", choices: ["Karaté", "Judo", "Aïkido"], correct: 1 },
+                    { q: "Quel est le nom de la chaîne volcanique sous-marine qui traverse l'océan Atlantique ?", choices: ["Dorsale océanique", "Fosse des Mariannes", "Ceinture de feu"], correct: 0 },
+                    { q: "Quel célèbre dramaturge grec est l'auteur d'Œdipe roi ?", choices: ["Sophocle", "Euripide", "Eschyle"], correct: 0 },
+                    { q: "Quel fruit entre dans la composition principale de la tarte Tatin ?", choices: ["La poire", "La pomme", "La pêche"], correct: 1 },
+                    { q: "Quel explorateur portugais a atteint l'Inde en contournant le cap de Bonne-Espérance en 1498 ?", choices: ["Vasco de Gama", "Fernand de Magellan", "Christophe Colomb"], correct: 0 },
+                    { q: "Quel est le plus grand océan de la planète Terre ?", choices: ["Pacifique", "Atlantique", "Indien"], correct: 0 }
+                ],
+                setupGame: function(container, qData) {
+                    startChrono(this.timer);
+                    container.innerHTML = `
+                        <p class="game-description">${qData.q}</p>
+                        <div class="interactive-area">
+                            ${qData.choices.map((c, i) => `<button class="option-btn" onclick="answerTlmvpsp(${i === qData.correct})">${c}</button>`).join('')}
+                        </div>
+                        <div class="feedback" id="tlm-feedback"></div>
+                    `;
+                }
+            },
+            'chacun-tour': {
+                title: "Chacun son tour",
+                gradient: "linear-gradient(135deg, #14b8a6, #0d9488)",
+                borderRadius: "50% 30% 50% 30% / 30% 50% 30% 50%",
+                glow: "rgba(20, 184, 166, 0.4)",
+                questions: Array.from({length: 8}, (_, i) => ({ id: i })), 
+                setupGame: function(container, qData) {
+                    container.innerHTML = `
+                        <p class="game-description">Piochez une boule dans la boîte magique ! Évitez la boule noire ! (Tirage ${currentQuestionIndex + 1}/${totalQuestionsPerGame})</p>
+                        <button class="action-btn" onclick="drawBall()">Tirer une boule</button>
+                        <div class="feedback" id="ball-feedback"></div>
+                    `;
+                }
+            },
+            'mot-de-passe': {
+                title: "Mot de passe",
+                gradient: "linear-gradient(135deg, #06b6d4, #0891b2)",
+                borderRadius: "15% 85% 15% 85% / 85% 15% 85% 15%",
+                glow: "rgba(6, 182, 212, 0.4)",
+                timer: 12,
+                questions: [
+                    { clue: "CINÉMA", answer: "film" },
+                    { clue: "CUISINE", answer: "chef" },
+                    { clue: "JARDIN", answer: "fleur" },
+                    { clue: "ESPACE", answer: "etoile" },
+                    { clue: "MUSIQUE", answer: "note" },
+                    { clue: "TÉLÉPHONE", answer: "appel" },
+                    { clue: "VOYAGE", answer: "valise" },
+                    { clue: "OCÉAN", answer: "eau" }
+                ],
+                setupGame: function(container, qData) {
+                    startChrono(this.timer);
+                    container.innerHTML = `
+                        <p class="game-description">Trouvez le mot associé direct !</p>
+                        <p style="font-size: 1.2rem; font-weight: 800; margin-bottom: 10px; color: var(--accent-cyan); letter-spacing: 1px;">"${qData.clue}"</p>
+                        <input type="text" id="mdp-input" class="input-text" placeholder="Entrez l'association..." onkeydown="if(event.key === 'Enter') checkMdp('${qData.answer}')">
+                        <button class="action-btn" onclick="checkMdp('${qData.answer}')">Valider</button>
+                        <div class="feedback" id="mdp-feedback"></div>
+                    `;
+                }
+            },
+            'logique': {
+                title: "100% Logique",
+                gradient: "linear-gradient(135deg, #f43f5e, #e11d48)",
+                borderRadius: "30% 30% 70% 70% / 50% 50% 50% 50%",
+                glow: "rgba(244, 63, 94, 0.4)",
+                timer: 15,
+                questions: [
+                    { q: "Si 5 machines fabriquent 5 objets en 5 minutes, combien de temps 100 machines mettront-elles pour fabriquer 100 objets ?", choices: ["100 minutes", "5 minutes", "1 minute"], correct: 1 },
+                    { q: "Quel nombre complète la suite : 3, 5, 9, 17, 33, ...", choices: ["65", "64", "66"], correct: 0 },
+                    { q: "Je suis le père de Thérèse, et le beau-père de ton frère. Qui es-tu pour moi ?", choices: ["Mon fils", "Mon gendre", "Mon frère"], correct: 1 },
+                    { q: "Quel mois de l'année possède 28 jours dans toutes les cultures ?", choices: ["Février", "Tous les mois", "Avril"], correct: 1 },
+                    { q: "Trouvez l'intrus parmi ces formes géométriques de base :", choices: ["Cercle", "Carré", "Triangle", "Ligne droite"], correct: 3 },
+                    { q: "Si un chat attrape une souris en 1 minute, combien de chats pour 100 souris en 100 minutes ?", choices: ["100 chats", "1 chat", "10 chats"], correct: 1 },
+                    { q: "Quel chiffre vient ensuite : 1, 1, 2, 3, 5, 8, ...", choices: ["11", "13", "12"], correct: 1 },
+                    { q: "Combien font la moitié de 2 plus 2 ?", choices: ["2", "3", "1"], correct: 1 }
+                ],
+                setupGame: function(container, qData) {
+                    startChrono(this.timer);
+                    container.innerHTML = `
+                        <p class="game-description">${qData.q}</p>
+                        <div class="interactive-area">
+                            ${qData.choices.map((c, i) => `<button class="option-btn" onclick="answerLogique(${i === qData.correct})">${c}</button>`).join('')}
+                        </div>
+                        <div class="feedback" id="logique-feedback"></div>
+                    `;
+                }
+            },
+            'champion': {
+                title: "Questions pour un champion",
+                gradient: "linear-gradient(135deg, #eab308, #ca8a04)",
+                borderRadius: "30% 70% 30% 70% / 70% 30% 70% 30%",
+                glow: "rgba(234, 179, 8, 0.4)",
+                timer: 15,
+                questions: [
+                    { clue: "Je suis l'auteur de la comédie dramatique 'Cyrano de Bergerac'.", answer: "edmond rostand" },
+                    { clue: "Je suis le plus grand des grands lacs africains par le volume.", answer: "tanganyika" },
+                    { clue: "Je suis la ville européenne siège de la Cour internationale de justice.", answer: "la haye" },
+                    { clue: "Je suis le polymère naturel principal constituant le bois des arbres.", answer: "cellulose" },
+                    { clue: "Je suis le plus grand océan de la planète.", answer: "pacifique" },
+                    { clue: "Je suis le gaz indispensable à la respiration humaine.", answer: "oxygene" },
+                    { clue: "Je suis le symbole chimique de l'or.", answer: "au" },
+                    { clue: "Je suis la capitale de l'Australie.", answer: "canberra" }
+                ],
+                setupGame: function(container, qData) {
+                    startChrono(this.timer);
+                    container.innerHTML = `
+                        <p class="game-description"><em>"Top !"</em></p>
+                        <p style="font-size: 0.9rem; font-style:italic; margin-bottom: 10px;">"${qData.clue}"</p>
+                        <input type="text" id="champion-input" class="input-text" placeholder="Votre réponse..." onkeydown="if(event.key === 'Enter') checkChampion('${qData.answer}')">
+                        <div class="interactive-area"><button class="action-btn" onclick="checkChampion('${qData.answer}')">Je sais !</button></div>
+                        <div class="feedback" id="champion-feedback"></div>
+                    `;
+                }
+            },
+            'slam': {
+                title: "Slam",
+                gradient: "linear-gradient(135deg, #0ea5e9, #0284c7)",
+                borderRadius: "25% 75% 25% 75% / 75% 25% 75% 25%",
+                glow: "rgba(14, 165, 233, 0.4)",
+                timer: 15,
+                questions: [
+                    { pre: ["P", "A", "R"], missing: "C", clue: "Enceinte fortifiée autour d'une ville historique." },
+                    { pre: ["T", "E", "R"], missing: "R", clue: "Planète tellurique sur laquelle nous vivons." },
+                    { pre: ["M", "E", "R"], missing: "A", clue: "Étendue d'eau salée plus petite qu'un océan." },
+                    { pre: ["L", "A", "C"], missing: "S", clue: "Grandes pièces d'eau douce entourées de terres." },
+                    { pre: ["V", "O", "L"], missing: "T", clue: "Déplacement aérien d'un oiseau." },
+                    { pre: ["R", "O", "I"], missing: "S", clue: "Souverain régnant sur un royaume." },
+                    { pre: ["F", "E", "R"], missing: "M", clue: "Exploitation agricole." },
+                    { pre: ["J", "E", "U"], missing: "X", clue: "Divertissement, passe-temps." }
+                ],
+                setupGame: function(container, qData) {
+                    startChrono(this.timer);
+                    container.innerHTML = `
+                        <p class="game-description">Complétez le mot mystère de 4 lettres !</p>
+                        <div class="slam-grid">
+                            ${qData.pre.map(l => `<div class="slam-cell">${l}</div>`).join('')}
+                            <div class="slam-cell" style="background: var(--accent-cyan); color: white;">?</div>
+                        </div>
+                        <p style="font-size:0.8rem; margin-bottom: 8px; font-style:italic;">Indice : "${qData.clue}"</p>
+                        <input type="text" id="slam-letter" class="input-text" placeholder="Lettre..." maxlength="1" style="width: 50%;" onkeydown="if(event.key === 'Enter') checkSlam('${qData.missing}')">
+                        <button class="action-btn" onclick="checkSlam('${qData.missing}')">Slammer !</button>
+                        <div class="feedback" id="slam-feedback"></div>
+                    `;
+                }
+            },
+            'duels-famille': {
+                title: "Duels en famille",
+                gradient: "linear-gradient(135deg, #fb923c, #f97316)",
+                borderRadius: "30% 70% 30% 70% / 50% 50% 50% 50%",
+                glow: "rgba(249, 115, 22, 0.4)",
+                questions: [
+                    { q: "Quel instrument de cuisine utilise-t-on pour râper du fromage ?", choices: ["Une passoire", "Une râpe", "Un écumoire"], correct: 1 },
+                    { q: "Quel accessoire protège de la pluie en milieu urbain ?", choices: ["Un parapluie", "Des lunettes de soleil", "Un éventail"], correct: 0 },
+                    { q: "Quel meuble utilise-t-on pour s'asseoir à table ?", choices: ["Un lit", "Une chaise", "Une armoire"], correct: 1 },
+                    { q: "Quel ustensile utilise-t-on pour couper de la viande à table ?", choices: ["Une cuillère", "Un couteau", "Une louche"], correct: 1 },
+                    { q: "Quel appareil ménager conserve les aliments au frais ?", choices: ["Un four", "Un réfrigérateur", "Un grille-pain"], correct: 1 },
+                    { q: "Quel vêtement porte-t-on autour du cou par temps froid ?", choices: ["Une écharpe", "Un short", "Des sandales"], correct: 0 },
+                    { q: "Quel objet utilise-t-on pour écrire sur un tableau noir ?", choices: ["Un feutre", "Une craie", "Un pinceau"], correct: 1 },
+                    { q: "Quel fruit jaune et allongé est très apprécié des singes ?", choices: ["La pomme", "La banane", "La fraise"], correct: 1 }
+                ],
+                setupGame: function(container, qData) {
+                    container.innerHTML = `
+                        <p class="game-description">${qData.q}</p>
+                        <div class="interactive-area">
+                            ${qData.choices.map((c, i) => `<button class="option-btn" onclick="answerDuel(${i === qData.correct})">${c}</button>`).join('')}
+                        </div>
+                        <div class="feedback" id="duel-feedback"></div>
+                    `;
+                }
+            },
+            'mille-euros': {
+                title: "Le Jeu des 1 000 euros",
+                gradient: "linear-gradient(135deg, #15803d, #16a34a)",
+                borderRadius: "50% 50% 50% 50% / 30% 30% 70% 70%",
+                glow: "rgba(22, 163, 74, 0.4)",
+                questions: [
+                    { q: "Quel auteur dramatique français est l'auteur du 'Malade imaginaire' ?", answer: "moliere" },
+                    { q: "Quel roi de France a été surnommé le Roi-Soleil ?", answer: "louis xiv" },
+                    { q: "Quelle est la capitale de la Belgique ?", answer: "bruxelles" },
+                    { q: "Quel est l'élément chimique de symbole O ?", answer: "oxygene" },
+                    { q: "Dans quelle ville se trouve la tour Eiffel ?", answer: "paris" },
+                    { q: "Quel océan borde la côte est des États-Unis ?", answer: "atlantique" },
+                    { q: "Combien de côtés possède un hexagone ?", answer: "6" },
+                    { q: "Quel est le métal précieux de symbole Au ?", answer: "or" }
+                ],
+                setupGame: function(container, qData) {
+                    container.innerHTML = `
+                        <p class="game-description">Question Banco ! Répondez correctement.</p>
+                        <p style="font-size: 0.9rem; margin-bottom: 10px; font-weight: 600;">"${qData.q}"</p>
+                        <input type="text" id="mille-input" class="input-text" placeholder="Votre réponse finale..." onkeydown="if(event.key === 'Enter') checkMille('${qData.answer}')">
+                        <button class="action-btn" onclick="checkMille('${qData.answer}')">Proposer</button>
+                        <div class="feedback" id="mille-feedback"></div>
+                    `;
+                }
+            },
+            'carte-tresors': {
+                title: "La Carte aux trésors",
+                gradient: "linear-gradient(135deg, #e11d48, #be123c)",
+                borderRadius: "30% 70% 70% 30% / 30% 30% 70% 70%",
+                glow: "rgba(225, 29, 72, 0.4)",
+                timer: 15,
+                questions: [
+                    { q: "Quel fleuve traverse la ville de Nantes avant de se jeter dans l'océan ?", choices: ["La Seine", "La Loire", "La Garonne"], correct: 1 },
+                    { q: "Dans quelle région française se trouve le célèbre Mont-Saint-Michel ?", choices: ["La Normandie", "La Bretagne", "L'Occitanie"], correct: 0 },
+                    { q: "Quel est le plus grand fleuve de France par son débit ?", choices: ["Le Rhône", "La Loire", "La Seine"], correct: 1 },
+                    { q: "Quelle île méditerranéenne est surnommée l'Île de Beauté ?", choices: ["La Corse", "La Sardaigne", "La Sicile"], correct: 0 },
+                    { q: "Quel sommet montagneux est le point culminant des Alpes ?", choices: ["Le Mont Blanc", "Le Cervin", "Le Pic du Midi"], correct: 0 },
+                    { q: "Quelle ville française est traversée par la Garonne et célèbre pour son vin ?", choices: ["Bordeaux", "Lyon", "Marseille"], correct: 0 },
+                    { q: "Quel canal relie la mer Méditerranée à l'océan Atlantique en France ?", choices: ["Le canal du Midi", "Le canal de Suez", "Le canal de Panama"], correct: 0 },
+                    { q: "Quel département français porte le numéro 75 ?", choices: ["Paris", "Rhône", "Bouches-du-Rhône"], correct: 0 }
+                ],
+                setupGame: function(container, qData) {
+                    startChrono(this.timer);
+                    container.innerHTML = `
+                        <p class="game-description">${qData.q}</p>
+                        <div class="interactive-area">
+                            ${qData.choices.map((c, i) => `<button class="option-btn" onclick="answerCarte(${i === qData.correct})">${c}</button>`).join('')}
+                        </div>
+                        <div class="feedback" id="carte-feedback"></div>
+                    `;
+                }
+            },
+            'chiffres-lettres': {
+                title: "Des chiffres et des lettres",
+                gradient: "linear-gradient(135deg, #1e293b, #3b82f6)",
+                borderRadius: "45% 45% 15% 15% / 20% 20% 80% 80%",
+                glow: "rgba(59, 130, 246, 0.4)",
+                timer: 30,
+                questions: [
+                    { type: "chiffres", numbers: [3, 6, 9, 50], target: 125, formula: "((50*3)-9)-6" },
+                    { type: "lettres", letters: ["S", "Y", "N", "T", "H", "E", "S"], target: "SYNTHESE" },
+                    { type: "chiffres", numbers: [2, 4, 10, 100], target: 204, formula: "(100*2)+4" },
+                    { type: "lettres", letters: ["J", "E", "U", "X", "T", "V"], target: "JEUX" },
+                    { type: "chiffres", numbers: [1, 5, 25, 75], target: 368, formula: "(75*5)+(25-1)" },
+                    { type: "lettres", letters: ["P", "A", "R", "I", "S"], target: "PARIS" },
+                    { type: "chiffres", numbers: [2, 3, 8, 50], target: 416, formula: "(50*8)+(3*2)" },
+                    { type: "lettres", letters: ["C", "H", "A", "M", "P"], target: "CHAMP" }
+                ],
+                setupGame: function(container, qData) {
+                    startChrono(this.timer);
+                    if (qData.type === "chiffres") {
+                        container.innerHTML = `
+                            <p class="game-description"><strong>Le compte est bon !</strong> Formule :</p>
+                            <div class="plaquette-container">
+                                ${qData.numbers.map(n => `<div class="plaquette">${n}</div>`).join('')}
+                                <div class="plaquette target">Cible: ${qData.target}</div>
+                            </div>
+                            <input type="text" id="cdl-input" class="input-text" placeholder="Formule (ex: ((50*3)-9)-6)" onkeydown="if(event.key === 'Enter') checkCdlChiffres('${qData.formula}')">
+                            <button class="action-btn" onclick="checkCdlChiffres('${qData.formula}')">Soumettre</button>
+                            <div class="feedback" id="cdl-feedback"></div>
+                        `;
+                    } else {
+                        container.innerHTML = `
+                            <p class="game-description"><strong>Le mot le plus long !</strong></p>
+                            <div class="plaquette-container">
+                                ${qData.letters.map(l => `<div class="plaquette">${l}</div>`).join('')}
+                            </div>
+                            <input type="text" id="cdl-input" class="input-text" placeholder="Entrez le mot..." onkeydown="if(event.key === 'Enter') checkCdlLettres('${qData.target}')">
+                            <button class="action-btn" onclick="checkCdlLettres('${qData.target}')">Soumettre</button>
+                            <div class="feedback" id="cdl-feedback"></div>
+                        `;
+                    }
+                }
+            }
+        };
+
+        function selectAvatarOption(avatar, element) {
+            selectedAvatar = avatar;
+            document.querySelectorAll('.avatar-option').forEach(opt => opt.classList.remove('selected'));
+            element.classList.add('selected');
+        }
+
+        // --- GESTION DES PROFILS ET VÉRIFICATION DE LA SIMILARITÉ (< 80%) ---
+        function getAllProfiles() {
+            return JSON.parse(localStorage.getItem('hub_all_profiles')) || [];
+        }
+
+        function saveProfileToList(username, avatar) {
+            let profiles = getAllProfiles();
+            // Vérifier si le profil exact existe déjà
+            let existing = profiles.find(p => p.username.toLowerCase() === username.toLowerCase());
+            if (!existing) {
+                profiles.push({ username, avatar });
+                localStorage.setItem('hub_all_profiles', JSON.stringify(profiles));
+            }
+        }
+
+        function showProfileSetupModal() {
+            const overlay = document.getElementById('profile-setup-overlay');
+            const cardContent = document.getElementById('setup-card-content');
+            let profiles = getAllProfiles();
+
+            if (profiles.length > 0) {
+                // Proposer de continuer avec un profil existant ou d'en créer un nouveau
+                let profilesHtml = profiles.map(p => `
+                    <div class="profile-item-select" onclick="selectExistingProfile('${p.username}', '${p.avatar}')">
+                        <span style="font-size: 1.5rem;">${p.avatar}</span>
+                        <span style="font-weight: bold; color: #fff;">${p.username}</span>
+                        <button class="action-btn" style="padding: 0.3rem 0.8rem; font-size: 0.8rem;">Choisir</button>
+                    </div>
+                `).join('');
+
+                cardContent.innerHTML = `
+                    <h2>Profils Existants</h2>
+                    <p style="font-size: 0.9rem; color: #94a3b8; margin-bottom: 1rem;">Choisissez un profil pour continuer ou créez-en un nouveau :</p>
+                    <div class="profile-list-container">
+                        ${profilesHtml}
+                    </div>
+                    <hr style="border: 0; border-top: 1px solid rgba(255,255,255,0.1); margin: 1rem 0;">
+                    <h3 style="font-size: 1.1rem; margin-bottom: 0.8rem; color: var(--accent-cyan);">Créer un nouveau profil</h3>
+                    <input type="text" id="username-input" placeholder="Entrez votre pseudo..." maxlength="15">
+                    <p style="margin-bottom: 0.8rem; font-weight: 600; font-size: 0.9rem;">Choisissez votre avatar :</p>
+                    <div class="avatar-selector">
+                        <div class="avatar-option selected" onclick="selectAvatarOption('👤', this)">👤</div>
+                        <div class="avatar-option" onclick="selectAvatarOption('👑', this)">👑</div>
+                        <div class="avatar-option" onclick="selectAvatarOption('🦊', this)">🦊</div>
+                        <div class="avatar-option" onclick="selectAvatarOption('🚀', this)">🚀</div>
+                        <div class="avatar-option" onclick="selectAvatarOption('🧙‍♂️', this)">🧙‍♂️</div>
+                        <div class="avatar-option" onclick="selectAvatarOption('🦖', this)">🦖</div>
+                    </div>
+                    <button class="action-btn" onclick="saveUserProfile()">Créer et Entrer</button>
+                `;
+            } else {
+                // Aucun profil existant, affichage classique de création
+                cardContent.innerHTML = `
+                    <h2>Créer votre Profil</h2>
+                    <input type="text" id="username-input" placeholder="Entrez votre pseudo..." maxlength="15">
+                    <p style="margin-bottom: 0.8rem; font-weight: 600;">Choisissez votre avatar :</p>
+                    <div class="avatar-selector">
+                        <div class="avatar-option selected" onclick="selectAvatarOption('👤', this)">👤</div>
+                        <div class="avatar-option" onclick="selectAvatarOption('👑', this)">👑</div>
+                        <div class="avatar-option" onclick="selectAvatarOption('🦊', this)">🦊</div>
+                        <div class="avatar-option" onclick="selectAvatarOption('🚀', this)">🚀</div>
+                        <div class="avatar-option" onclick="selectAvatarOption('🧙‍♂️', this)">🧙‍♂️</div>
+                        <div class="avatar-option" onclick="selectAvatarOption('🦖', this)">🦖</div>
+                    </div>
+                    <button class="action-btn" onclick="saveUserProfile()">Entrer dans l'Arène</button>
+                `;
+            }
+            overlay.style.display = 'flex';
+        }
+
+        function selectExistingProfile(username, avatar) {
+            currentPlayer.username = username;
+            currentPlayer.avatar = avatar;
+            
+            localStorage.setItem('hub_username', currentPlayer.username);
+            localStorage.setItem('hub_avatar', currentPlayer.avatar);
+
+            document.getElementById('username-display').innerText = currentPlayer.username;
+            document.getElementById('avatar-display').innerText = currentPlayer.avatar;
+            document.getElementById('profile-setup-overlay').style.display = 'none';
+            notify("Bon retour !", `Ravi de vous revoir, ${currentPlayer.username} !`, "success");
+            selectGame(activeGame);
+        }
+
+        function saveUserProfile() {
+            const usernameInput = document.getElementById('username-input').value.trim();
+            if (usernameInput === "") {
+                notify("Saisie incomplète", "Veuillez saisir un pseudo !", "warning");
+                return;
+            }
+
+            // Vérification de la similarité (< 80% avec les profils existants)
+            let profiles = getAllProfiles();
+            for (let p of profiles) {
+                let similarity = getSimilarityPercentage(p.username, usernameInput);
+                if (similarity >= 0.8) {
+                    notify("Profil trop similaire", `Le pseudo est trop proche de "${p.username}" (${Math.round(similarity * 100)}% de similarité). La similarité ne doit pas atteindre 80%[cite: 1]. Veuillez choisir un autre pseudo.`, "error");
+                    return;
+                }
+            }
+
+            currentPlayer.username = usernameInput;
+            currentPlayer.avatar = selectedAvatar;
+            
+            saveProfileToList(currentPlayer.username, currentPlayer.avatar);
+            localStorage.setItem('hub_username', currentPlayer.username);
+            localStorage.setItem('hub_avatar', currentPlayer.avatar);
+
+            document.getElementById('username-display').innerText = currentPlayer.username;
+            document.getElementById('avatar-display').innerText = currentPlayer.avatar;
+            document.getElementById('profile-setup-overlay').style.display = 'none';
+            notify("Bienvenue !", `Ravi de vous accueillir, ${currentPlayer.username} !`, "success");
+            selectGame(activeGame);
+        }
+
+        // --- GESTION DU BOUTON PAUSE ET QUITTER VERS L'ACCUEIL (CRÉATION/CHANGEMENT DE PROFIL) ---
+        function openPauseMenu() {
+            isPaused = true;
+            stopChrono();
+            document.getElementById('pause-overlay').style.display = 'flex';
+        }
+
+        function resumeGame() {
+            isPaused = false;
+            document.getElementById('pause-overlay').style.display = 'none';
+            if (gamesData[activeGame].timer && timeLeft > 0) {
+                startChrono(timeLeft);
+            }
+        }
+
+        function quitToHome() {
+            isPaused = false;
+            stopChrono();
+            document.getElementById('pause-overlay').style.display = 'none';
+            
+            // Effacement du profil actif actuel pour forcer le retour à l'accueil de sélection/création
+            localStorage.removeItem('hub_username');
+            localStorage.removeItem('hub_avatar');
+            currentPlayer.username = "";
+            currentPlayer.avatar = "👤";
+
+            // Affichage de l'overlay de configuration avec la liste des profils ou option d'en créer un autre
+            showProfileSetupModal();
+            notify("Accueil", "Retour à la page d'accueil de gestion des profils.", "info");
+        }
+
+        // --- EFFACER UNIQUEMENT SON PROPRE SCORE ---
+        function deleteMyScore() {
+            let leaderboard = JSON.parse(localStorage.getItem(`leaderboard_${activeGame}`)) || [];
+            const initialLength = leaderboard.length;
+            leaderboard = leaderboard.filter(p => p.username !== currentPlayer.username);
+            
+            if (leaderboard.length < initialLength) {
+                localStorage.setItem(`leaderboard_${activeGame}`, JSON.stringify(leaderboard));
+                loadLeaderboard();
+                notify("Classement", "Votre score a été effacé avec succès (les autres joueurs sont conservés).", "success");
+            } else {
+                notify("Information", "Aucun score enregistré à votre nom dans ce jeu.", "warning");
+            }
+        }
+
+        function saveScoreToLocal() {
+            let leaderboard = JSON.parse(localStorage.getItem(`leaderboard_${activeGame}`)) || [];
+            const existingIndex = leaderboard.findIndex(p => p.username === currentPlayer.username);
+            
+            if (existingIndex !== -1) {
+                if (sessionScore > leaderboard[existingIndex].score) {
+                    leaderboard[existingIndex].score = sessionScore;
+                    notify("Nouveau Record !", `Vous avez battu votre meilleur score !`, "success");
+                }
+            } else {
+                leaderboard.push({ username: currentPlayer.username, avatar: currentPlayer.avatar, score: sessionScore });
+            }
+
+            leaderboard.sort((a, b) => b.score - a.score);
+            localStorage.setItem(`leaderboard_${activeGame}`, JSON.stringify(leaderboard));
+            loadLeaderboard();
+        }
+
+        function loadLeaderboard() {
+            const list = document.getElementById('leaderboard-list');
+            if(!list) return;
+            list.innerHTML = "";
+            let leaderboard = JSON.parse(localStorage.getItem(`leaderboard_${activeGame}`)) || [];
+            
+            if (leaderboard.length === 0) {
+                list.innerHTML = `<li style="text-align:center; color:#64748b; padding: 1rem; font-size:0.85rem;">Aucun score enregistré pour l'instant. Soyez le premier !</li>`;
+                return;
+            }
+
+            leaderboard.forEach((p, idx) => {
+                list.innerHTML += `
+                    <li class="leaderboard-item">
+                        <span>#${idx+1} ${p.avatar} ${p.username} (${p.score} pts)</span>
+                    </li>
+                `;
+            });
+        }
+
+        function selectGame(gameId) {
+            activeGame = gameId;
+            localStorage.setItem('hub_activeGame', activeGame);
+
+            document.querySelectorAll('.game-btn').forEach(btn => btn.classList.remove('active'));
+            const activeBtn = document.querySelector(`.game-btn[onclick="selectGame('${gameId}')"]`);
+            if (activeBtn) activeBtn.classList.add('active');
+
+            const data = gamesData[gameId];
+            document.getElementById('current-game-badge').innerText = data.title;
+            
+            const consoleBox = document.getElementById('console');
+            consoleBox.style.background = data.gradient;
+            consoleBox.style.borderRadius = data.borderRadius;
+            consoleBox.style.boxShadow = `0 20px 50px ${data.glow}`;
+
+            let shuffled = [...data.questions].sort(() => Math.random() - 0.5);
+            let limit = Math.min(totalQuestionsPerGame, shuffled.length);
+            currentRoundQuestions = shuffled.slice(0, limit);
+            
+            restartSession();
+            loadLeaderboard();
+        }
+
+        function startChrono(sec) {
+            stopChrono();
+            maxTime = sec;
+            timeLeft = sec;
+            
+            const timerContainer = document.getElementById('game-timer-container');
+            const timerBar = document.getElementById('game-timer-bar');
+            
+            timerContainer.style.display = 'block';
+            timerBar.style.width = '100%';
+
+            timerInterval = setInterval(() => {
+                if (isPaused) return;
+                
+                timeLeft -= 0.1;
+                const percentage = (timeLeft / maxTime) * 100;
+                timerBar.style.width = `${percentage}%`;
+
+                if (timeLeft <= 0) {
+                    stopChrono();
+                    triggerTimeOut();
+                }
+            }, 100);
+        }
+
+        function stopChrono() {
+            clearInterval(timerInterval);
+            const timerContainer = document.getElementById('game-timer-container');
+            if(timerContainer) timerContainer.style.display = 'none';
+        }
+
+        function triggerTimeOut() {
+            const feedback = document.querySelector('.feedback');
+            if (feedback) {
+                feedback.innerHTML = "⏱️ Temps écoulé ! Fin de session.";
+                feedback.style.color = "var(--accent-red)";
+            }
+            notify("Temps écoulé !", "Fin de partie !", "error");
+            gameOver(false);
+        }
+
+        function handleAnswer(isCorrect, pointsAwarded) {
+            stopChrono();
+            if (isCorrect) {
+                sessionScore += pointsAwarded;
+                document.getElementById('global-score').innerText = sessionScore;
+                currentQuestionIndex++;
+                if (currentQuestionIndex < currentRoundQuestions.length) {
+                    setTimeout(() => loadNextQuestion(), 1000);
+                } else {
+                    setTimeout(() => gameOver(true), 1000);
+                }
+            } else {
+                setTimeout(() => gameOver(false), 1000);
+            }
+        }
+
+        function loadNextQuestion() {
+            const contentElement = document.getElementById('game-content');
+            const data = gamesData[activeGame];
+            contentElement.classList.add('fade-out');
+            
+            setTimeout(() => {
+                contentElement.innerHTML = `
+                    <div class="round-indicator">Question ${currentQuestionIndex + 1} / ${currentRoundQuestions.length}</div>
+                    <h2 class="game-title">${data.title}</h2>
+                `;
+                const gameContainer = document.createElement('div');
+                gameContainer.style.width = "100%";
+                contentElement.appendChild(gameContainer);
+                
+                data.setupGame(gameContainer, currentRoundQuestions[currentQuestionIndex]);
+                contentElement.classList.remove('fade-out');
+            }, 300);
+        }
+
+        function gameOver(completedSuccess) {
+            stopChrono();
+            saveScoreToLocal();
+            const contentElement = document.getElementById('game-content');
+            contentElement.classList.add('fade-out');
+            
+            setTimeout(() => {
+                if (completedSuccess) {
+                    notify("Partie Terminée avec Brillance !", `Marathon de ${currentRoundQuestions.length}/${currentRoundQuestions.length} validé !`, "success");
+                } else {
+                    notify("Élimination !", "Dommage, une erreur est fatale !", "error");
+                }
+
+                contentElement.innerHTML = `
+                    <div style="background: rgba(0,0,0,0.25); padding: 1.5rem; border-radius: 20px; border: 1px solid rgba(255,255,255,0.15); width: 95%;">
+                        <span style="font-size: 2.5rem; display: block; margin-bottom: 0.3rem;">${completedSuccess ? "🏆" : "💥"}</span>
+                        <h2 class="game-title" style="margin-bottom:0.4rem;">Fin de Partie !</h2>
+                        <p class="game-description" style="font-size:1rem; font-weight:bold; margin-bottom: 0.8rem;">
+                            ${completedSuccess ? "Victoire sur toute la ligne !" : "Élimination en cours de route !"}
+                        </p>
+                        <div class="score-box" style="margin: 0.8rem auto; width: 85%;">
+                            Score final : ${sessionScore} pts
+                        </div>
+                        <button class="action-btn" style="margin-top: 0.5rem;" onclick="selectGame(activeGame)">Recommencer</button>
+                    </div>
+                `;
+                contentElement.classList.remove('fade-out');
+            }, 300);
+        }
+
+        function restartSession() {
+            sessionScore = 0;
+            currentQuestionIndex = 0;
+            document.getElementById('global-score').innerText = sessionScore;
+            loadNextQuestion();
+        }
+
+        function checkMidi(correct) {
+            const val = normalizeString(document.getElementById('midi-input').value);
+            const feedback = document.getElementById('midi-feedback');
+            if(val === normalizeString(correct)) {
+                feedback.innerHTML = "🌟 Trouvé ! +100pts";
+                feedback.style.color = "var(--accent-green)";
+                handleAnswer(true, 100);
+            } else {
+                feedback.innerHTML = `❌ Attendu : ${correct}`;
+                feedback.style.color = "var(--accent-red)";
+                handleAnswer(false, 0);
+            }
+        }
+
+        function answerMillion(isCorrect) {
+            const feedback = document.getElementById('million-feedback');
+            if(isCorrect) {
+                feedback.innerHTML = "💰 Correct ! +100pts";
+                feedback.style.color = "var(--accent-green)";
+                handleAnswer(true, 100);
+            } else {
+                feedback.innerHTML = "❌ Mauvais choix ! Élimination.";
+                feedback.style.color = "var(--accent-red)";
+                handleAnswer(false, 0);
+            }
+        }
+
+        function answerConcours(isCorrect, answer) {
+            const feedback = document.getElementById('concours-feedback');
+            if(isCorrect) {
+                feedback.innerHTML = "🏆 Bravo ! +80pts";
+                feedback.style.color = "var(--accent-green)";
+                handleAnswer(true, 80);
+            } else {
+                feedback.innerHTML = `❌ Erreur. Réponse : ${answer}`;
+                feedback.style.color = "var(--accent-red)";
+                handleAnswer(false, 0);
+            }
+        }
+
+        function spinWheel() {
+            const wheel = document.getElementById('wheel');
+            const feedback = document.getElementById('wheel-feedback');
+            const randomDegree = Math.floor(Math.random() * 360) + 1440;
+            wheel.style.transform = `rotate(${randomDegree}deg)`;
+            
+            setTimeout(() => {
+                const wins = ["100 pts", "Banqueroute !", "50 pts", "Banqueroute !", "200 pts"];
+                const result = wins[Math.floor(Math.random() * wins.length)];
+                
+                if (result.includes("100")) {
+                    feedback.innerHTML = `🎉 +100 points !`;
+                    feedback.style.color = "var(--accent-green)";
+                    handleAnswer(true, 100);
+                } else if (result.includes("200")) {
+                    feedback.innerHTML = `🎉 Jackpot +200 points !`;
+                    feedback.style.color = "var(--accent-green)";
+                    handleAnswer(true, 200);
+                } else if (result.includes("50")) {
+                    feedback.innerHTML = `👍 +50 points !`;
+                    feedback.style.color = "var(--accent-green)";
+                    handleAnswer(true, 50);
+                } else {
+                    feedback.innerHTML = `💥 Banqueroute !`;
+                    feedback.style.color = "var(--accent-red)";
+                    handleAnswer(false, 0);
+                }
+            }, 2500);
+        }
+
+        function checkLyrics(correct) {
+            const val = normalizeString(document.getElementById('lyrics-input').value);
+            const feedback = document.getElementById('lyrics-feedback');
+            if (val === normalizeString(correct)) {
+                feedback.innerHTML = "🎤 Validé ! +100pts";
+                feedback.style.color = "var(--accent-green)";
+                handleAnswer(true, 100);
+            } else {
+                feedback.innerHTML = `❌ Suite : "${correct}"`;
+                feedback.style.color = "var(--accent-red)";
+                handleAnswer(false, 0);
+            }
+        }
+
+        function answerTlmvpsp(isCorrect) {
+            const feedback = document.getElementById('tlm-feedback');
+            if(isCorrect) {
+                feedback.innerHTML = "🤩 Parfait ! +120pts";
+                feedback.style.color = "var(--accent-green)";
+                handleAnswer(true, 120);
+            } else {
+                feedback.innerHTML = "❌ Faux !";
+                feedback.style.color = "var(--accent-red)";
+                handleAnswer(false, 0);
+            }
+        }
+
+        function drawBall() {
+            const feedback = document.getElementById('ball-feedback');
+            const isBlack = Math.random() < 0.2; 
+            
+            if (!isBlack) {
+                feedback.innerHTML = "🟢 Boule Verte ! +100pts";
+                feedback.style.color = "var(--accent-green)";
+                handleAnswer(true, 100);
+            } else {
+                feedback.innerHTML = "⚫ Boule Noire ! Élimination !";
+                feedback.style.color = "var(--accent-red)";
+                handleAnswer(false, 0);
+            }
+        }
+
+        function checkMdp(correct) {
+            const val = normalizeString(document.getElementById('mdp-input').value);
+            const feedback = document.getElementById('mdp-feedback');
+            if (val === normalizeString(correct)) {
+                feedback.innerHTML = "🔑 Validé ! +100pts";
+                feedback.style.color = "var(--accent-green)";
+                handleAnswer(true, 100);
+            } else {
+                feedback.innerHTML = `❌ Solution : ${correct}`;
+                feedback.style.color = "var(--accent-red)";
+                handleAnswer(false, 0);
+            }
+        }
+
+        function answerLogique(isCorrect) {
+            const feedback = document.getElementById('logique-feedback');
+            if (isCorrect) {
+                feedback.innerHTML = "🧠 Logique ! +100pts";
+                feedback.style.color = "var(--accent-green)";
+                handleAnswer(true, 100);
+            } else {
+                feedback.innerHTML = "❌ Erreur !";
+                feedback.style.color = "var(--accent-red)";
+                handleAnswer(false, 0);
+            }
+        }
+
+        function checkChampion(correct) {
+            const val = normalizeString(document.getElementById('champion-input').value);
+            const feedback = document.getElementById('champion-feedback');
+            if (val.includes(normalizeString(correct))) {
+                feedback.innerHTML = "🔔 Top ! +130pts";
+                feedback.style.color = "var(--accent-green)";
+                handleAnswer(true, 130);
+            } else {
+                feedback.innerHTML = `❌ Réponse : ${correct}`;
+                feedback.style.color = "var(--accent-red)";
+                handleAnswer(false, 0);
+            }
+        }
+
+        function checkSlam(missing) {
+            const letter = normalizeString(document.getElementById('slam-letter').value);
+            const feedback = document.getElementById('slam-feedback');
+            if (letter === normalizeString(missing)) {
+                feedback.innerHTML = "🧩 SLAM ! +120pts";
+                feedback.style.color = "var(--accent-green)";
+                handleAnswer(true, 120);
+            } else {
+                feedback.innerHTML = `❌ Lettre : ${missing}`;
+                feedback.style.color = "var(--accent-red)";
+                handleAnswer(false, 0);
+            }
+        }
+
+        function answerDuel(isCorrect) {
+            const feedback = document.getElementById('duel-feedback');
+            if (isCorrect) {
+                feedback.innerHTML = "👨‍👩‍👧‍👦 Gagné ! +80pts";
+                feedback.style.color = "var(--accent-green)";
+                handleAnswer(true, 80);
+            } else {
+                feedback.innerHTML = "❌ Échec.";
+                feedback.style.color = "var(--accent-red)";
+                handleAnswer(false, 0);
+            }
+        }
+
+        function checkMille(correct) {
+            const val = normalizeString(document.getElementById('mille-input').value);
+            const feedback = document.getElementById('mille-feedback');
+            if (val.includes(normalizeString(correct))) {
+                feedback.innerHTML = "📻 Banco ! +150pts";
+                feedback.style.color = "var(--accent-green)";
+                handleAnswer(true, 150);
+            } else {
+                feedback.innerHTML = `❌ Attendu : ${correct}`;
+                feedback.style.color = "var(--accent-red)";
+                handleAnswer(false, 0);
+            }
+        }
+
+        function answerCarte(isCorrect) {
+            const feedback = document.getElementById('carte-feedback');
+            if (isCorrect) {
+                feedback.innerHTML = "🚁 Trouvé ! +110pts";
+                feedback.style.color = "var(--accent-green)";
+                handleAnswer(true, 110);
+            } else {
+                feedback.innerHTML = "❌ Erreur !";
+                feedback.style.color = "var(--accent-red)";
+                handleAnswer(false, 0);
+            }
+        }
+
+        function checkCdlChiffres(formula) {
+            const val = document.getElementById('cdl-input').value.replace(/\s+/g, '');
+            const feedback = document.getElementById('cdl-feedback');
+            if (val === formula) {
+                feedback.innerHTML = "🔢 Bon ! +150pts";
+                feedback.style.color = "var(--accent-green)";
+                handleAnswer(true, 150);
+            } else {
+                feedback.innerHTML = `❌ Solution : ${formula}`;
+                feedback.style.color = "var(--accent-red)";
+                handleAnswer(false, 0);
+            }
+        }
+
+        function checkCdlLettres(target) {
+            const val = normalizeString(document.getElementById('cdl-input').value);
+            const feedback = document.getElementById('cdl-feedback');
+            if (val === normalizeString(target)) {
+                feedback.innerHTML = "🔠 Mot le plus long ! +150pts";
+                feedback.style.color = "var(--accent-green)";
+                handleAnswer(true, 150);
+            } else {
+                feedback.innerHTML = `❌ Mot : ${target}`;
+                feedback.style.color = "var(--accent-red)";
+                handleAnswer(false, 0);
+            }
+        }
+
+        window.onload = () => {
+            // Sauvegarder automatiquement le profil actuel au démarrage s'il existe déjà
+            if (currentPlayer.username) {
+                saveProfileToList(currentPlayer.username, currentPlayer.avatar);
+            }
+
+            if (!currentPlayer.username) {
+                showProfileSetupModal();
+            } else {
+                document.getElementById('profile-setup-overlay').style.display = 'none';
+                document.getElementById('username-display').innerText = currentPlayer.username;
+                document.getElementById('avatar-display').innerText = currentPlayer.avatar;
+                selectGame(activeGame);
+            }
+        }
+    </script>
+</body>
+</html>
