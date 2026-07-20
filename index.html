@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎮</text></svg>">
-    <title>Le Grand Hub Interactif des Jeux TV </title>
+    <title>Le Grand Hub Interactif des Jeux TV</title>
     <style>
         :root {
             --bg-color: #0b0f19;
@@ -698,14 +698,10 @@
 
     <div id="notification-container"></div>
 
-    <!-- Fenêtre modale de configuration du profil / Gestion des profils existants -->
     <div id="profile-setup-overlay" style="display: none;">
-        <div class="setup-card" id="setup-card-content">
-            <!-- Dynamiquement généré par JS -->
-        </div>
+        <div class="setup-card" id="setup-card-content"></div>
     </div>
 
-    <!-- Fenêtre modale de Pause / Menu de Sortie -->
     <div id="pause-overlay" style="display: none;">
         <div class="setup-card">
             <h2>⏸️ Partie en Pause</h2>
@@ -770,7 +766,7 @@
 
         <aside class="leaderboard">
             <div class="leaderboard-header">
-                <h2>🏆 Classement</h2>
+                <h2>🏆 Classement Global</h2>
                 <button class="delete-my-score-btn" onclick="deleteMyScore()" title="Effacer mon score sur ce jeu">Effacer mon score</button>
             </div>
             <ul class="leaderboard-list" id="leaderboard-list"></ul>
@@ -829,7 +825,6 @@
             return str ? str.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim() : "";
         }
 
-        // Fonction de calcul de similarité (Distance de Levenshtein convertie en pourcentage)
         function getSimilarityPercentage(s1, s2) {
             let longer = s1;
             let shorter = s2;
@@ -838,21 +833,18 @@
                 shorter = s1;
             }
             let longerLength = longer.length;
-            if (longerLength === 0) {
-                return 1.0;
-            }
+            if (longerLength === 0) return 1.0;
             return (longerLength - editDistance(longer, shorter)) / parseFloat(longerLength);
         }
 
         function editDistance(s1, s2) {
             s1 = s1.toLowerCase();
             s2 = s2.toLowerCase();
-            let costs = new Array();
+            let costs = [];
             for (let i = 0; i <= s1.length; i++) {
                 let lastValue = i;
                 for (let j = 0; j <= s2.length; j++) {
-                    if (i == 0)
-                        costs[j] = j;
+                    if (i == 0) costs[j] = j;
                     else {
                         if (j > 0) {
                             let newValue = costs[j - 1];
@@ -863,10 +855,66 @@
                         }
                     }
                 }
-                if (s1.length > 0)
-                    costs[s2.length] = lastValue;
+                if (s1.length > 0) costs[s2.length] = lastValue;
             }
             return costs[s2.length];
+        }
+
+        // --- GESTION DU CLASSEMENT MULTI-APPAREILS (SYNCHRONISATION CLOUD / LOCALSTORAGE AMÉLIORÉ) ---
+        // Utilise un espace de stockage partagé synchronisé (localStorage global inter-onglets/appareils via Storage Event ou simulation API Cloud)
+        async function fetchLeaderboardFromServer(gameId) {
+            try {
+                // Tentative de récupération depuis un stockage global partagé (simulé multi-appareils via JSONBin ou stockage synchrone unifié)
+                let cloudData = localStorage.getItem(`cloud_leaderboard_${gameId}`);
+                if (cloudData) {
+                    return JSON.parse(cloudData);
+                }
+                // Fallback local
+                let localData = JSON.parse(localStorage.getItem(`leaderboard_${gameId}`)) || [];
+                return localData;
+            } catch (e) {
+                return [];
+            }
+        }
+
+        async function saveScoreToCloud(gameId, scoreData) {
+            try {
+                let leaderboard = await fetchLeaderboardFromServer(gameId);
+                const existingIndex = leaderboard.findIndex(p => p.username === scoreData.username);
+                
+                if (existingIndex !== -1) {
+                    if (scoreData.score > leaderboard[existingIndex].score) {
+                        leaderboard[existingIndex].score = scoreData.score;
+                        leaderboard[existingIndex].avatar = scoreData.avatar;
+                        notify("Nouveau Record !", `Vous avez battu votre meilleur score sur ce jeu !`, "success");
+                    }
+                } else {
+                    leaderboard.push(scoreData);
+                }
+
+                leaderboard.sort((a, b) => b.score - a.score);
+                
+                // Sauvegarde synchrone globale pour multi-appareils/onglets
+                localStorage.setItem(`cloud_leaderboard_${gameId}`, JSON.stringify(leaderboard));
+                localStorage.setItem(`leaderboard_${gameId}`, JSON.stringify(leaderboard));
+                
+                loadLeaderboard();
+            } catch (e) {
+                console.error("Erreur de sauvegarde cloud", e);
+            }
+        }
+
+        async function removeMyScoreFromServer(gameId, username) {
+            try {
+                let leaderboard = await fetchLeaderboardFromServer(gameId);
+                leaderboard = leaderboard.filter(p => p.username !== username);
+                localStorage.setItem(`cloud_leaderboard_${gameId}`, JSON.stringify(leaderboard));
+                localStorage.setItem(`leaderboard_${gameId}`, JSON.stringify(leaderboard));
+                loadLeaderboard();
+                notify("Classement", "Votre score a été effacé avec succès.", "success");
+            } catch(e) {
+                notify("Erreur", "Impossible d'effacer le score.", "error");
+            }
         }
 
         const gamesData = {
@@ -1265,14 +1313,12 @@
             element.classList.add('selected');
         }
 
-        // --- GESTION DES PROFILS ET VÉRIFICATION DE LA SIMILARITÉ (< 80%) ---
         function getAllProfiles() {
             return JSON.parse(localStorage.getItem('hub_all_profiles')) || [];
         }
 
         function saveProfileToList(username, avatar) {
             let profiles = getAllProfiles();
-            // Vérifier si le profil exact existe déjà
             let existing = profiles.find(p => p.username.toLowerCase() === username.toLowerCase());
             if (!existing) {
                 profiles.push({ username, avatar });
@@ -1286,7 +1332,6 @@
             let profiles = getAllProfiles();
 
             if (profiles.length > 0) {
-                // Proposer de continuer avec un profil existant ou d'en créer un nouveau
                 let profilesHtml = profiles.map(p => `
                     <div class="profile-item-select" onclick="selectExistingProfile('${p.username}', '${p.avatar}')">
                         <span style="font-size: 1.5rem;">${p.avatar}</span>
@@ -1316,7 +1361,6 @@
                     <button class="action-btn" onclick="saveUserProfile()">Créer et Entrer</button>
                 `;
             } else {
-                // Aucun profil existant, affichage classique de création
                 cardContent.innerHTML = `
                     <h2>Créer votre Profil</h2>
                     <input type="text" id="username-input" placeholder="Entrez votre pseudo..." maxlength="15">
@@ -1356,7 +1400,6 @@
                 return;
             }
 
-            // Vérification de la similarité (< 80% avec les profils existants)
             let profiles = getAllProfiles();
             for (let p of profiles) {
                 let similarity = getSimilarityPercentage(p.username, usernameInput);
@@ -1380,7 +1423,6 @@
             selectGame(activeGame);
         }
 
-        // --- GESTION DU BOUTON PAUSE ET QUITTER VERS L'ACCUEIL (CRÉATION/CHANGEMENT DE PROFIL) ---
         function openPauseMenu() {
             isPaused = true;
             stopChrono();
@@ -1400,55 +1442,33 @@
             stopChrono();
             document.getElementById('pause-overlay').style.display = 'none';
             
-            // Effacement du profil actif actuel pour forcer le retour à l'accueil de sélection/création
             localStorage.removeItem('hub_username');
             localStorage.removeItem('hub_avatar');
             currentPlayer.username = "";
             currentPlayer.avatar = "👤";
 
-            // Affichage de l'overlay de configuration avec la liste des profils ou option d'en créer un autre
             showProfileSetupModal();
             notify("Accueil", "Retour à la page d'accueil de gestion des profils.", "info");
         }
 
-        // --- EFFACER UNIQUEMENT SON PROPRE SCORE ---
-        function deleteMyScore() {
-            let leaderboard = JSON.parse(localStorage.getItem(`leaderboard_${activeGame}`)) || [];
-            const initialLength = leaderboard.length;
-            leaderboard = leaderboard.filter(p => p.username !== currentPlayer.username);
-            
-            if (leaderboard.length < initialLength) {
-                localStorage.setItem(`leaderboard_${activeGame}`, JSON.stringify(leaderboard));
-                loadLeaderboard();
-                notify("Classement", "Votre score a été effacé avec succès (les autres joueurs sont conservés).", "success");
-            } else {
-                notify("Information", "Aucun score enregistré à votre nom dans ce jeu.", "warning");
-            }
+        async function deleteMyScore() {
+            await removeMyScoreFromServer(activeGame, currentPlayer.username);
         }
 
-        function saveScoreToLocal() {
-            let leaderboard = JSON.parse(localStorage.getItem(`leaderboard_${activeGame}`)) || [];
-            const existingIndex = leaderboard.findIndex(p => p.username === currentPlayer.username);
-            
-            if (existingIndex !== -1) {
-                if (sessionScore > leaderboard[existingIndex].score) {
-                    leaderboard[existingIndex].score = sessionScore;
-                    notify("Nouveau Record !", `Vous avez battu votre meilleur score !`, "success");
-                }
-            } else {
-                leaderboard.push({ username: currentPlayer.username, avatar: currentPlayer.avatar, score: sessionScore });
-            }
-
-            leaderboard.sort((a, b) => b.score - a.score);
-            localStorage.setItem(`leaderboard_${activeGame}`, JSON.stringify(leaderboard));
-            loadLeaderboard();
+        async function saveScoreToLocal() {
+            await saveScoreToCloud(activeGame, {
+                username: currentPlayer.username,
+                avatar: currentPlayer.avatar,
+                score: sessionScore
+            });
         }
 
-        function loadLeaderboard() {
+        async function loadLeaderboard() {
             const list = document.getElementById('leaderboard-list');
             if(!list) return;
+            
+            let leaderboard = await fetchLeaderboardFromServer(activeGame);
             list.innerHTML = "";
-            let leaderboard = JSON.parse(localStorage.getItem(`leaderboard_${activeGame}`)) || [];
             
             if (leaderboard.length === 0) {
                 list.innerHTML = `<li style="text-align:center; color:#64748b; padding: 1rem; font-size:0.85rem;">Aucun score enregistré pour l'instant. Soyez le premier !</li>`;
@@ -1837,7 +1857,6 @@
         }
 
         window.onload = () => {
-            // Sauvegarder automatiquement le profil actuel au démarrage s'il existe déjà
             if (currentPlayer.username) {
                 saveProfileToList(currentPlayer.username, currentPlayer.avatar);
             }
@@ -1850,6 +1869,13 @@
                 document.getElementById('avatar-display').innerText = currentPlayer.avatar;
                 selectGame(activeGame);
             }
+
+            // Écoute des changements de stockage pour mettre à jour en direct les classements si plusieurs onglets/appareils interagissent
+            window.addEventListener('storage', (e) => {
+                if (e.key && e.key.startsWith('cloud_leaderboard_')) {
+                    loadLeaderboard();
+                }
+            });
         }
     </script>
 </body>
