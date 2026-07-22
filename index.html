@@ -126,7 +126,7 @@
             gap: 0.5rem;
         }
 
-        .pause-btn {
+        .pause-btn, .sound-btn {
             background: rgba(245, 158, 11, 0.2);
             border: 1px solid var(--accent-yellow);
             color: #fcd34d;
@@ -137,8 +137,19 @@
             transition: all 0.2s;
         }
 
+        .sound-btn {
+            background: rgba(6, 182, 212, 0.2);
+            border-color: var(--accent-cyan);
+            color: #a5f3fc;
+        }
+
         .pause-btn:hover {
             background: var(--accent-yellow);
+            color: #0b0f19;
+        }
+
+        .sound-btn:hover {
+            background: var(--accent-cyan);
             color: #0b0f19;
         }
 
@@ -516,71 +527,131 @@
             font-weight: bold;
         }
 
-        .wheel-container {
-            width: 100px;
-            height: 100px;
-            border: 4px solid white;
-            border-radius: 50%;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            font-weight: bold;
-            transition: transform 3s cubic-bezier(0.1, 0.8, 0.3, 1);
-            background: conic-gradient(#ef4444 0% 25%, #3b82f6 25% 50%, #10b981 50% 75%, #f59e0b 75% 100%);
-            margin-bottom: 0.6rem;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.4);
-        }
-
-        .plaquette-container {
-            display: flex;
-            gap: 0.4rem;
-            margin-bottom: 0.6rem;
-            justify-content: center;
-            flex-wrap: wrap;
-        }
-
-        .plaquette {
-            background: #f1f5f9;
-            color: #0f172a;
-            font-weight: 800;
-            font-size: 1rem;
-            width: 35px;
-            height: 35px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border-radius: 6px;
-            border-bottom: 3px solid #cbd5e1;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.2);
-        }
-
-        .plaquette.target {
-            background: var(--accent-yellow);
-            color: #1e293b;
-            border-bottom: 3px solid #d97706;
-            width: auto;
-            padding: 0 0.8rem;
-        }
-
-        .slam-grid {
+        /* --- Style pour les mini-jeux de mémoire et réflexes --- */
+        .memory-grid {
             display: grid;
-            grid-template-columns: repeat(4, 35px);
-            gap: 5px;
-            margin-bottom: 0.6rem;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin-bottom: 0.8rem;
+            width: 240px;
+        }
+
+        .memory-tile {
+            background: rgba(255, 255, 255, 0.2);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            height: 60px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .memory-tile.active {
+            background: var(--accent-cyan);
+            border-color: #fff;
+            box-shadow: 0 0 15px var(--accent-cyan);
+            transform: scale(0.95);
+        }
+
+        .memory-tile.flash {
+            background: var(--accent-green);
+            border-color: #fff;
+        }
+
+        .reaction-target-box {
+            width: 100%;
+            height: 180px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px dashed rgba(255, 255, 255, 0.3);
+            border-radius: 16px;
+            display: flex;
             justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            margin-bottom: 0.8rem;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: background 0.2s;
+            user-select: none;
+        }
+
+        .reaction-target-box.ready {
+            background: var(--accent-red);
+            border-color: #fff;
+            color: #fff;
+            box-shadow: 0 0 25px var(--accent-red);
+            animation: pulse-mystery 1s infinite;
+        }
+
+        .slam-tv-board {
+            background: #020617;
+            border: 4px solid #38bdf8;
+            border-radius: 16px;
+            padding: 1rem;
+            margin-bottom: 0.6rem;
+            box-shadow: inset 0 0 15px rgba(56, 189, 248, 0.3), 0 8px 20px rgba(0,0,0,0.5);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.6rem;
+            width: 100%;
+            max-width: 420px;
+        }
+
+        .slam-definition {
+            font-size: 0.85rem;
+            color: #38bdf8;
+            font-style: italic;
+            text-align: center;
+            padding: 0 0.5rem;
+            min-height: 2.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .slam-word-row {
+            display: flex;
+            gap: 5px;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            max-width: 100%;
         }
 
         .slam-cell {
-            width: 35px;
-            height: 35px;
-            background: white;
-            color: black;
-            font-weight: bold;
+            width: 32px;
+            height: 32px;
+            background: #1e293b;
+            color: #f8fafc;
+            font-weight: 900;
+            font-size: 1rem;
             display: flex;
             align-items: center;
             justify-content: center;
             border-radius: 6px;
-            box-shadow: 0 3px 6px rgba(0,0,0,0.15);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.4);
+            border: 2px solid #475569;
+            text-transform: uppercase;
+        }
+
+        .slam-cell.revealed {
+            background: #2563eb;
+            border-color: #60a5fa;
+            color: #ffffff;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .slam-cell.mystery {
+            background: #f59e0b;
+            border-color: #fbbf24;
+            color: #0f172a;
+            animation: pulse-mystery 1.5s infinite;
+        }
+
+        @keyframes pulse-mystery {
+            0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.7); }
+            70% { transform: scale(1.05); box-shadow: 0 0 0 8px rgba(245, 158, 11, 0); }
+            100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(245, 158, 11, 0); }
         }
 
         #notification-container {
@@ -688,6 +759,7 @@
             .game-title { font-size: 1.3rem; }
             .games-list, .leaderboard { max-height: 300px; }
             .avatar-option { width: 40px; height: 40px; font-size: 1.5rem; }
+            .slam-cell { width: 28px; height: 28px; font-size: 0.9rem; }
         }
 
         ::-webkit-scrollbar { width: 6px; }
@@ -727,6 +799,7 @@
         </div>
         <div class="game-controls-bar">
             <div class="control-btns-group">
+                <button class="sound-btn" id="sound-toggle-btn" onclick="toggleSound()" title="Activer / Désactiver les effets sonores">🔊 Audio : ON</button>
                 <button class="pause-btn" onclick="openPauseMenu()" title="Mettre le jeu en pause ou quitter">⏸️ Pause</button>
             </div>
         </div>
@@ -741,7 +814,6 @@
             <button class="game-btn active" onclick="selectGame('coups-midi')">Les 12 Coups de Midi</button>
             <button class="game-btn" onclick="selectGame('millions')">Qui veut gagner des millions ?</button>
             <button class="game-btn" onclick="selectGame('grand-concours')">Le Grand Concours</button>
-            <button class="game-btn" onclick="selectGame('roue-fortune')">La Roue de la Fortune</button>
             <button class="game-btn" onclick="selectGame('noplp')">N’oubliez pas les paroles</button>
             <button class="game-btn" onclick="selectGame('tlmvpsp')">Tout le monde veut prendre... <span class="timer-badge">⏱️</span></button>
             <button class="game-btn" onclick="selectGame('chacun-tour')">Chacun son tour</button>
@@ -752,7 +824,8 @@
             <button class="game-btn" onclick="selectGame('duels-famille')">Duels en famille</button>
             <button class="game-btn" onclick="selectGame('mille-euros')">Le Jeu des 1 000 euros</button>
             <button class="game-btn" onclick="selectGame('carte-tresors')">La Carte aux trésors <span class="timer-badge">⏱️</span></button>
-            <button class="game-btn" onclick="selectGame('chiffres-lettres')">Des chiffres et des lettres <span class="timer-badge">⏱️</span></button>
+            <button class="game-btn" onclick="selectGame('memory-flash')">Memory Flash <span class="timer-badge">⏱️</span></button>
+            <button class="game-btn" onclick="selectGame('reflexes-express')">Réflexes Express <span class="timer-badge">⏱️</span></button>
         </aside>
 
         <main class="console-wrapper">
@@ -774,8 +847,8 @@
     </div>
 
     <footer>
-        <p>© 2026 Chadrack Sumuna Temo — Tous droits réservés.</p>
-        <p style="font-size: 0.8rem; margin-top: 0.3rem; opacity: 0.8;">Ingénieur en conception des systèmes d'information et Analyste programmeur BDD génie logiciel</p>
+        <p>© 2026 Chadrack Sumuna Temo — Tous droits réservés.[cite: 1]</p>
+        <p style="font-size: 0.8rem; margin-top: 0.3rem; opacity: 0.8;">Ingénieur en conception des systèmes d'information et Analyste programmeur BDD génie logiciel[cite: 1]</p>
     </footer>
 
     <script>
@@ -796,6 +869,70 @@
 
         let currentRoundQuestions = [];
         let currentQuestionIndex = 0; 
+        let soundEnabled = true;
+
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+        function playSound(type) {
+            if (!soundEnabled) return;
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+
+            const now = audioCtx.currentTime;
+
+            if (type === 'success') {
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(440, now);
+                osc.frequency.setValueAtTime(554.37, now + 0.1);
+                osc.frequency.setValueAtTime(659.25, now + 0.2);
+                osc.frequency.setValueAtTime(880, now + 0.3);
+                gain.gain.setValueAtTime(0.15, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.5);
+                osc.start(now);
+                osc.stop(now + 0.5);
+            } else if (type === 'error') {
+                osc.type = 'sawtooth';
+                osc.frequency.setValueAtTime(180, now);
+                osc.frequency.setValueAtTime(120, now + 0.2);
+                gain.gain.setValueAtTime(0.2, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.4);
+                osc.start(now);
+                osc.stop(now + 0.4);
+            } else if (type === 'click') {
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(600, now);
+                gain.gain.setValueAtTime(0.05, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+                osc.start(now);
+                osc.stop(now + 0.08);
+            } else if (type === 'spin') {
+                osc.type = 'square';
+                osc.frequency.setValueAtTime(300 + Math.random() * 200, now);
+                gain.gain.setValueAtTime(0.08, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+                osc.start(now);
+                osc.stop(now + 0.12);
+            }
+        }
+
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            const btn = document.getElementById('sound-toggle-btn');
+            if (soundEnabled) {
+                btn.innerText = "🔊 Audio : ON";
+                btn.style.borderColor = "var(--accent-cyan)";
+                notify("Audio", "Effets sonores activés.", "info", 2000);
+            } else {
+                btn.innerText = "🔇 Audio : OFF";
+                btn.style.borderColor = "#64748b";
+                notify("Audio", "Effets sonores désactivés.", "info", 2000);
+            }
+        }
 
         function notify(title, message, type = 'info', duration = 4000) {
             const container = document.getElementById('notification-container');
@@ -860,16 +997,12 @@
             return costs[s2.length];
         }
 
-        // --- GESTION DU CLASSEMENT MULTI-APPAREILS (SYNCHRONISATION CLOUD / LOCALSTORAGE AMÉLIORÉ) ---
-        // Utilise un espace de stockage partagé synchronisé (localStorage global inter-onglets/appareils via Storage Event ou simulation API Cloud)
         async function fetchLeaderboardFromServer(gameId) {
             try {
-                // Tentative de récupération depuis un stockage global partagé (simulé multi-appareils via JSONBin ou stockage synchrone unifié)
                 let cloudData = localStorage.getItem(`cloud_leaderboard_${gameId}`);
                 if (cloudData) {
                     return JSON.parse(cloudData);
                 }
-                // Fallback local
                 let localData = JSON.parse(localStorage.getItem(`leaderboard_${gameId}`)) || [];
                 return localData;
             } catch (e) {
@@ -894,7 +1027,6 @@
 
                 leaderboard.sort((a, b) => b.score - a.score);
                 
-                // Sauvegarde synchrone globale pour multi-appareils/onglets
                 localStorage.setItem(`cloud_leaderboard_${gameId}`, JSON.stringify(leaderboard));
                 localStorage.setItem(`leaderboard_${gameId}`, JSON.stringify(leaderboard));
                 
@@ -924,21 +1056,22 @@
                 borderRadius: "50% 50% 50% 50% / 40% 40% 60% 60%",
                 glow: "rgba(245, 158, 11, 0.4)",
                 questions: [
-                    { hint: "Monument parisien de fer érigé pour l'exposition universelle de 1889.", answer: "tour eiffel" },
-                    { hint: "Pionnier de la théorie de l'évolution des espèces par la sélection naturelle.", answer: "charles darwin" },
-                    { hint: "Chef-d'œuvre absolu de Léonard de Vinci abrité au musée du Louvre.", answer: "la joconde" },
-                    { hint: "Commandant de la mission Apollo 11, premier marcheur lunaire.", answer: "neil armstrong" },
-                    { hint: "Célèbre cité lacustre italienne connue pour ses palais et ses gondoles.", answer: "venise" },
-                    { hint: "Majestueux fleuve d'Afrique berceau de la civilisation pharaonique.", answer: "le nil" },
-                    { hint: "Illustre fabuliste français du XVIIe siècle.", answer: "jean de la fontaine" },
-                    { hint: "Capitale exécutive et administrative de l'Afrique du Sud.", answer: "pretoria" }
+                    { hint: "Monument parisien de fer érigé pour l'exposition universelle de 1889.", answer: "tour eiffel", points: 80 },
+                    { hint: "Pionnier de la théorie de l'évolution des espèces par la sélection naturelle.", answer: "charles darwin", points: 100 },
+                    { hint: "Chef-d'œuvre absolu de Léonard de Vinci abrité au musée du Louvre.", answer: "la joconde", points: 120 },
+                    { hint: "Commandant de la mission Apollo 11, premier marcheur lunaire.", answer: "neil armstrong", points: 150 },
+                    { hint: "Célèbre cité lacustre italienne connue pour ses palais et ses gondoles.", answer: "venise", points: 180 },
+                    { hint: "Majestueux fleuve d'Afrique berceau de la civilisation pharaonique.", answer: "le nil", points: 210 },
+                    { hint: "Illustre fabuliste français du XVIIe siècle.", answer: "jean de la fontaine", points: 250 },
+                    { hint: "Capitale exécutive et administrative de l'Afrique du Sud.", answer: "pretoria", points: 300 }
                 ],
                 setupGame: function(container, qData) {
                     container.innerHTML = `
+                        <div class="round-indicator">Niveau ${currentQuestionIndex + 1} — Valeur : ${qData.points} pts</div>
                         <p class="game-description">Devinez l'Étoile Mystérieuse !</p>
                         <p style="font-size:0.85rem; margin-bottom: 10px; font-style:italic;">Indice : "${qData.hint}"</p>
-                        <input type="text" id="midi-input" class="input-text" placeholder="Proposez une réponse..." onkeydown="if(event.key === 'Enter') checkMidi('${qData.answer}')">
-                        <div class="interactive-area"><button class="action-btn" onclick="checkMidi('${qData.answer}')">Proposer</button></div>
+                        <input type="text" id="midi-input" class="input-text" placeholder="Proposez une réponse..." onkeydown="if(event.key === 'Enter') checkMidi('${qData.answer}', ${qData.points})">
+                        <div class="interactive-area"><button class="action-btn" onclick="checkMidi('${qData.answer}', ${qData.points})">Proposer</button></div>
                         <div class="feedback" id="midi-feedback"></div>
                     `;
                 }
@@ -949,20 +1082,21 @@
                 borderRadius: "30% 70% 30% 70% / 50% 50% 50% 50%",
                 glow: "rgba(2, 132, 199, 0.5)",
                 questions: [
-                    { q: "Quel gaz constitue près de 78% de l'atmosphère terrestre ?", choices: ["Oxygène", "Azote", "Hydrogène", "Dioxyde de carbone"], correct: 1 },
-                    { q: "Quel est le plus grand désert chaud de la planète ?", choices: ["Le Kalahari", "Le Gobi", "Le Sahara", "Le Mojave"], correct: 2 },
-                    { q: "En quelle année s'est achevée la Seconde Guerre mondiale ?", choices: ["1944", "1945", "1946", "1950"], correct: 1 },
-                    { q: "Quel pays traverse l'équateur et le méridien de Greenwich simultanément ?", choices: ["Le Brésil", "Le Ghana", "Aucun", "L'Équateur"], correct: 2 },
-                    { q: "Quel compositeur a écrit le célèbre 'Boléro' ?", choices: ["Maurice Ravel", "Claude Debussy", "Georges Bizet", "Hector Berlioz"], correct: 0 },
-                    { q: "Quelle est la plus petite république indépendante du monde en superficie ?", choices: ["Monaco", "Liechtenstein", "Saint-Marin", "Vatican"], correct: 3 },
-                    { q: "Quel physicien a formulé la théorie de la relativité générale ?", choices: ["Isaac Newton", "Niels Bohr", "Albert Einstein", "Galilée"], correct: 2 },
-                    { q: "Combien de pattes possède une crevette ou un homard (crustacés décapodes) ?", choices: ["6", "8", "10", "12"], correct: 2 }
+                    { q: "Quel gaz constitue près de 78% de l'atmosphère terrestre ?", choices: ["Oxygène", "Azote", "Hydrogène", "Dioxyde de carbone"], correct: 1, points: 100 },
+                    { q: "Quel est le plus grand désert chaud de la planète ?", choices: ["Le Kalahari", "Le Gobi", "Le Sahara", "Le Mojave"], correct: 2, points: 150 },
+                    { q: "En quelle année s'est achevée la Seconde Guerre mondiale ?", choices: ["1944", "1945", "1946", "1950"], correct: 1, points: 200 },
+                    { q: "Quel pays traverse l'équateur et le méridien de Greenwich simultanément ?", choices: ["Le Brésil", "Le Ghana", "Aucun", "L'Équateur"], correct: 2, points: 250 },
+                    { q: "Quel compositeur a écrit le célèbre 'Boléro' ?", choices: ["Maurice Ravel", "Claude Debussy", "Georges Bizet", "Hector Berlioz"], correct: 0, points: 300 },
+                    { q: "Quelle est la plus petite république indépendante du monde en superficie ?", choices: ["Monaco", "Liechtenstein", "Saint-Marin", "Vatican"], correct: 3, points: 400 },
+                    { q: "Quel physicien a formulé la théorie de la relativité générale ?", choices: ["Isaac Newton", "Niels Bohr", "Albert Einstein", "Galilée"], correct: 2, points: 500 },
+                    { q: "Combien de pattes possède une crevette ou un homard (crustacés décapodes) ?", choices: ["6", "8", "10", "12"], correct: 2, points: 600 }
                 ],
                 setupGame: function(container, qData) {
                     container.innerHTML = `
+                        <div class="round-indicator">Palier ${currentQuestionIndex + 1} — ${qData.points} pts</div>
                         <p class="game-description">${qData.q}</p>
                         <div class="interactive-area">
-                            ${qData.choices.map((c, i) => `<button class="option-btn" onclick="answerMillion(${i === qData.correct})">${String.fromCharCode(65 + i)}) ${c}</button>`).join('')}
+                            ${qData.choices.map((c, i) => `<button class="option-btn" onclick="answerMillion(${i === qData.correct}, ${qData.points})">${String.fromCharCode(65 + i)}) ${c}</button>`).join('')}
                         </div>
                         <div class="feedback" id="million-feedback"></div>
                     `;
@@ -974,37 +1108,23 @@
                 borderRadius: "20% 80% 20% 80% / 80% 20% 80% 20%",
                 glow: "rgba(67, 56, 202, 0.4)",
                 questions: [
-                    { q: "Quelle est la capitale politique de la Suisse ?", choices: ["Zurich", "Genève", "Berne"], correct: 2 },
-                    { q: "Quel auteur a écrit 'Le Petit Prince' ?", choices: ["Antoine de Saint-Exupéry", "Jules Verne", "Albert Camus"], correct: 0 },
-                    { q: "Quel instrument mesure la pression atmosphérique ?", choices: ["Thermomètre", "Baromètre", "Anémomètre"], correct: 1 },
-                    { q: "Dans quel pays trouve-t-on le site archéologique de Pétra ?", choices: ["La Jordanie", "L'Égypte", "La Syrie"], correct: 0 },
-                    { q: "Quel est l'océan le plus étendu du globe terrestre ?", choices: ["L'océan Atlantique", "L'océan Indien", "L'océan Pacifique"], correct: 2 },
-                    { q: "Quel peintre est le chef de file du mouvement impressionniste ?", choices: ["Claude Monet", "Paul Cézanne", "Édouard Manet"], correct: 0 },
-                    { q: "Combien de membres permanents composent le Conseil de sécurité de l'ONU ?", choices: ["3", "5", "10"], correct: 1 },
-                    { q: "Quelle est la langue officielle la plus parlée en Amérique du Sud ?", choices: ["L'anglais", "Le portugais", "L'espagnol"], correct: 2 }
+                    { q: "Quelle est la capitale politique de la Suisse ?", choices: ["Zurich", "Genève", "Berne"], correct: 2, points: 100 },
+                    { q: "Quel auteur a écrit 'Le Petit Prince' ?", choices: ["Antoine de Saint-Exupéry", "Jules Verne", "Albert Camus"], correct: 0, points: 130 },
+                    { q: "Quel instrument mesure la pression atmosphérique ?", choices: ["Thermomètre", "Baromètre", "Anémomètre"], correct: 1, points: 160 },
+                    { q: "Dans quel pays trouve-t-on le site archéologique de Pétra ?", choices: ["La Jordanie", "L'Égypte", "La Syrie"], correct: 0, points: 200 },
+                    { q: "Quel est l'océan le plus étendu du globe terrestre ?", choices: ["L'océan Atlantique", "L'océan Indien", "L'océan Pacifique"], correct: 2, points: 250 },
+                    { q: "Quel peintre est le chef de file du mouvement impressionniste ?", choices: ["Claude Monet", "Paul Cézanne", "Édouard Manet"], correct: 0, points: 300 },
+                    { q: "Combien de membres permanents composent le Conseil de sécurité de l'ONU ?", choices: ["3", "5", "10"], correct: 1, points: 350 },
+                    { q: "Quelle est la langue officielle la plus parlée en Amérique du Sud ?", choices: ["L'anglais", "Le portugais", "L'espagnol"], correct: 2, points: 400 }
                 ],
                 setupGame: function(container, qData) {
                     container.innerHTML = `
+                        <div class="round-indicator">Manche ${currentQuestionIndex + 1} — ${qData.points} pts</div>
                         <p class="game-description">${qData.q}</p>
                         <div class="interactive-area">
-                            ${qData.choices.map((c, i) => `<button class="option-btn" onclick="answerConcours(${i === qData.correct}, '${qData.choices[qData.correct]}')">${c}</button>`).join('')}
+                            ${qData.choices.map((c, i) => `<button class="option-btn" onclick="answerConcours(${i === qData.correct}, '${qData.choices[qData.correct]}', ${qData.points})">${c}</button>`).join('')}
                         </div>
                         <div class="feedback" id="concours-feedback"></div>
-                    `;
-                }
-            },
-            'roue-fortune': {
-                title: "La Roue de la Fortune",
-                gradient: "linear-gradient(135deg, #10b981, #059669)",
-                borderRadius: "50% 50% 50% 50% / 50% 50% 50% 50%",
-                glow: "rgba(16, 185, 129, 0.4)",
-                questions: Array.from({length: 8}, (_, i) => ({ id: i })), 
-                setupGame: function(container, qData) {
-                    container.innerHTML = `
-                        <p class="game-description">Tentez d'obtenir le meilleur multiplicateur ! (Lancer ${currentQuestionIndex + 1}/${totalQuestionsPerGame})</p>
-                        <div class="wheel-container" id="wheel">⭐</div>
-                        <button class="action-btn" onclick="spinWheel()">Tourner la Roue !</button>
-                        <div class="feedback" id="wheel-feedback"></div>
                     `;
                 }
             },
@@ -1014,21 +1134,22 @@
                 borderRadius: "40% 60% 50% 50% / 60% 40% 60% 40%",
                 glow: "rgba(236, 72, 153, 0.4)",
                 questions: [
-                    { q: "Les feuilles mortes se ramassent à la...", answer: "pelle" },
-                    { q: "Non, je ne regrette...", answer: "rien" },
-                    { q: "Je chante avec la voix, je danse avec les...", answer: "mains" },
-                    { q: "Sweet Caroline, good times never seemed so...", answer: "good" },
-                    { q: "Voyage, voyage, plus loin que la nuit et le...", answer: "jour" },
-                    { q: "Et c'est reparti, c'est mon...", answer: "lundi" },
-                    { q: "Pour que tu m'aimes...", answer: "encore" },
-                    { q: "L'envie d'avoir envie, l'envie de...", answer: "pouvoir" }
+                    { q: "Les feuilles mortes se ramassent à la...", answer: "pelle", points: 100 },
+                    { q: "Non, je ne regrette...", answer: "rien", points: 130 },
+                    { q: "Je chante avec la voix, je danse avec les...", answer: "mains", points: 160 },
+                    { q: "Sweet Caroline, good times never seemed so...", answer: "good", points: 200 },
+                    { q: "Voyage, voyage, plus loin que la nuit et le...", answer: "jour", points: 250 },
+                    { q: "Et c'est reparti, c'est mon...", answer: "lundi", points: 300 },
+                    { q: "Pour que tu m'aimes...", answer: "encore", points: 350 },
+                    { q: "L'envie d'avoir envie, l'envie de...", answer: "pouvoir", points: 400 }
                 ],
                 setupGame: function(container, qData) {
                     container.innerHTML = `
+                        <div class="round-indicator">Karaoké Niveau ${currentQuestionIndex + 1} — ${qData.points} pts</div>
                         <p class="game-description">Complétez les paroles manquantes !</p>
                         <p style="font-size: 0.9rem; margin-bottom: 10px; font-style:italic;">"${qData.q}"</p>
-                        <input type="text" id="lyrics-input" class="input-text" placeholder="Entrez la suite..." onkeydown="if(event.key === 'Enter') checkLyrics('${qData.answer}')">
-                        <button class="action-btn" onclick="checkLyrics('${qData.answer}')">Bloquer les Paroles</button>
+                        <input type="text" id="lyrics-input" class="input-text" placeholder="Entrez la suite..." onkeydown="if(event.key === 'Enter') checkLyrics('${qData.answer}', ${qData.points})">
+                        <button class="action-btn" onclick="checkLyrics('${qData.answer}', ${qData.points})">Bloquer les Paroles</button>
                         <div class="feedback" id="lyrics-feedback"></div>
                     `;
                 }
@@ -1038,23 +1159,23 @@
                 gradient: "linear-gradient(135deg, #a855f7, #6366f1)",
                 borderRadius: "15% 85% 15% 85% / 85% 15% 85% 15%",
                 glow: "rgba(168, 85, 247, 0.4)",
-                timer: 15,
                 questions: [
-                    { q: "Quel pays européen forme l'autre partie de l'île d'Hispaniola avec Haïti ?", choices: ["République Dominicaine", "Cuba", "Porto Rico"], correct: 0 },
-                    { q: "Quel célèbre détective créé par Arthur Conan Doyle habite au 221B Baker Street ?", choices: ["Hercule Poirot", "Sherlock Holmes", "Jules Maigret"], correct: 1 },
-                    { q: "Quel est l'art martial traditionnel japonais basé sur la voie de la souplesse ?", choices: ["Karaté", "Judo", "Aïkido"], correct: 1 },
-                    { q: "Quel est le nom de la chaîne volcanique sous-marine qui traverse l'océan Atlantique ?", choices: ["Dorsale océanique", "Fosse des Mariannes", "Ceinture de feu"], correct: 0 },
-                    { q: "Quel célèbre dramaturge grec est l'auteur d'Œdipe roi ?", choices: ["Sophocle", "Euripide", "Eschyle"], correct: 0 },
-                    { q: "Quel fruit entre dans la composition principale de la tarte Tatin ?", choices: ["La poire", "La pomme", "La pêche"], correct: 1 },
-                    { q: "Quel explorateur portugais a atteint l'Inde en contournant le cap de Bonne-Espérance en 1498 ?", choices: ["Vasco de Gama", "Fernand de Magellan", "Christophe Colomb"], correct: 0 },
-                    { q: "Quel est le plus grand océan de la planète Terre ?", choices: ["Pacifique", "Atlantique", "Indien"], correct: 0 }
+                    { q: "Quel pays européen forme l'autre partie de l'île d'Hispaniola avec Haïti ?", choices: ["République Dominicaine", "Cuba", "Porto Rico"], correct: 0, points: 100 },
+                    { q: "Quel célèbre détective créé par Arthur Conan Doyle habite au 221B Baker Street ?", choices: ["Hercule Poirot", "Sherlock Holmes", "Jules Maigret"], correct: 1, points: 140 },
+                    { q: "Quel est l'art martial traditionnel japonais basé sur la voie de la souplesse ?", choices: ["Karaté", "Judo", "Aïkido"], correct: 1, points: 180 },
+                    { q: "Quel est le nom de la chaîne volcanique sous-marine qui traverse l'océan Atlantique ?", choices: ["Dorsale océanique", "Fosse des Mariannes", "Ceinture de feu"], correct: 0, points: 220 },
+                    { q: "Quel célèbre dramaturge grec est l'auteur d'Œdipe roi ?", choices: ["Sophocle", "Euripide", "Eschyle"], correct: 0, points: 260 },
+                    { q: "Quel fruit entre dans la composition principale de la tarte Tatin ?", choices: ["La poire", "La pomme", "La pêche"], correct: 1, points: 300 },
+                    { q: "Quel explorateur portugais a atteint l'Inde en contournant le cap de Bonne-Espérance en 1498 ?", choices: ["Vasco de Gama", "Fernand de Magellan", "Christophe Colomb"], correct: 0, points: 350 },
+                    { q: "Quel est le plus grand océan de la planète Terre ?", choices: ["Pacifique", "Atlantique", "Indien"], correct: 0, points: 400 }
                 ],
                 setupGame: function(container, qData) {
-                    startChrono(this.timer);
+                    startChrono(30);
                     container.innerHTML = `
+                        <div class="round-indicator">Fauteuil ${currentQuestionIndex + 1} — Chrono Indépendant : 30s — ${qData.points} pts</div>
                         <p class="game-description">${qData.q}</p>
                         <div class="interactive-area">
-                            ${qData.choices.map((c, i) => `<button class="option-btn" onclick="answerTlmvpsp(${i === qData.correct})">${c}</button>`).join('')}
+                            ${qData.choices.map((c, i) => `<button class="option-btn" onclick="answerTlmvpsp(${i === qData.correct}, ${qData.points})">${c}</button>`).join('')}
                         </div>
                         <div class="feedback" id="tlm-feedback"></div>
                     `;
@@ -1065,11 +1186,12 @@
                 gradient: "linear-gradient(135deg, #14b8a6, #0d9488)",
                 borderRadius: "50% 30% 50% 30% / 30% 50% 30% 50%",
                 glow: "rgba(20, 184, 166, 0.4)",
-                questions: Array.from({length: 8}, (_, i) => ({ id: i })), 
+                questions: Array.from({length: 8}, (_, i) => ({ id: i, points: (i + 1) * 90 })), 
                 setupGame: function(container, qData) {
                     container.innerHTML = `
-                        <p class="game-description">Piochez une boule dans la boîte magique ! Évitez la boule noire ! (Tirage ${currentQuestionIndex + 1}/${totalQuestionsPerGame})</p>
-                        <button class="action-btn" onclick="drawBall()">Tirer une boule</button>
+                        <div class="round-indicator">Tour ${currentQuestionIndex + 1} / ${totalQuestionsPerGame} — Mise : ${qData.points} pts</div>
+                        <p class="game-description">Piochez une boule dans la boîte magique ! Évitez la boule noire !</p>
+                        <button class="action-btn" onclick="drawBall(${qData.points})">Tirer une boule</button>
                         <div class="feedback" id="ball-feedback"></div>
                     `;
                 }
@@ -1079,24 +1201,24 @@
                 gradient: "linear-gradient(135deg, #06b6d4, #0891b2)",
                 borderRadius: "15% 85% 15% 85% / 85% 15% 85% 15%",
                 glow: "rgba(6, 182, 212, 0.4)",
-                timer: 12,
                 questions: [
-                    { clue: "CINÉMA", answer: "film" },
-                    { clue: "CUISINE", answer: "chef" },
-                    { clue: "JARDIN", answer: "fleur" },
-                    { clue: "ESPACE", answer: "etoile" },
-                    { clue: "MUSIQUE", answer: "note" },
-                    { clue: "TÉLÉPHONE", answer: "appel" },
-                    { clue: "VOYAGE", answer: "valise" },
-                    { clue: "OCÉAN", answer: "eau" }
+                    { clue: "CINÉMA", answer: "film", points: 100 },
+                    { clue: "CUISINE", answer: "chef", points: 130 },
+                    { clue: "JARDIN", answer: "fleur", points: 160 },
+                    { clue: "ESPACE", answer: "etoile", points: 200 },
+                    { clue: "MUSIQUE", answer: "note", points: 240 },
+                    { clue: "TÉLÉPHONE", answer: "appel", points: 280 },
+                    { clue: "VOYAGE", answer: "valise", points: 330 },
+                    { clue: "OCÉAN", answer: "eau", points: 400 }
                 ],
                 setupGame: function(container, qData) {
-                    startChrono(this.timer);
+                    startChrono(30);
                     container.innerHTML = `
+                        <div class="round-indicator">Échange ${currentQuestionIndex + 1} — Chrono Indépendant : 30s — ${qData.points} pts</div>
                         <p class="game-description">Trouvez le mot associé direct !</p>
                         <p style="font-size: 1.2rem; font-weight: 800; margin-bottom: 10px; color: var(--accent-cyan); letter-spacing: 1px;">"${qData.clue}"</p>
-                        <input type="text" id="mdp-input" class="input-text" placeholder="Entrez l'association..." onkeydown="if(event.key === 'Enter') checkMdp('${qData.answer}')">
-                        <button class="action-btn" onclick="checkMdp('${qData.answer}')">Valider</button>
+                        <input type="text" id="mdp-input" class="input-text" placeholder="Entrez l'association..." onkeydown="if(event.key === 'Enter') checkMdp('${qData.answer}', ${qData.points})">
+                        <button class="action-btn" onclick="checkMdp('${qData.answer}', ${qData.points})">Valider</button>
                         <div class="feedback" id="mdp-feedback"></div>
                     `;
                 }
@@ -1106,23 +1228,23 @@
                 gradient: "linear-gradient(135deg, #f43f5e, #e11d48)",
                 borderRadius: "30% 30% 70% 70% / 50% 50% 50% 50%",
                 glow: "rgba(244, 63, 94, 0.4)",
-                timer: 15,
                 questions: [
-                    { q: "Si 5 machines fabriquent 5 objets en 5 minutes, combien de temps 100 machines mettront-elles pour fabriquer 100 objets ?", choices: ["100 minutes", "5 minutes", "1 minute"], correct: 1 },
-                    { q: "Quel nombre complète la suite : 3, 5, 9, 17, 33, ...", choices: ["65", "64", "66"], correct: 0 },
-                    { q: "Je suis le père de Thérèse, et le beau-père de ton frère. Qui es-tu pour moi ?", choices: ["Mon fils", "Mon gendre", "Mon frère"], correct: 1 },
-                    { q: "Quel mois de l'année possède 28 jours dans toutes les cultures ?", choices: ["Février", "Tous les mois", "Avril"], correct: 1 },
-                    { q: "Trouvez l'intrus parmi ces formes géométriques de base :", choices: ["Cercle", "Carré", "Triangle", "Ligne droite"], correct: 3 },
-                    { q: "Si un chat attrape une souris en 1 minute, combien de chats pour 100 souris en 100 minutes ?", choices: ["100 chats", "1 chat", "10 chats"], correct: 1 },
-                    { q: "Quel chiffre vient ensuite : 1, 1, 2, 3, 5, 8, ...", choices: ["11", "13", "12"], correct: 1 },
-                    { q: "Combien font la moitié de 2 plus 2 ?", choices: ["2", "3", "1"], correct: 1 }
+                    { q: "Si 5 machines fabriquent 5 objets en 5 minutes, combien de temps 100 machines mettront-elles pour fabriquer 100 objets ?", choices: ["100 minutes", "5 minutes", "1 minute"], correct: 1, points: 120 },
+                    { q: "Quel nombre complète la suite : 3, 5, 9, 17, 33, ...", choices: ["65", "64", "66"], correct: 0, points: 160 },
+                    { q: "Je suis le père de Thérèse, et le beau-père de ton frère. Qui es-tu pour moi ?", choices: ["Mon fils", "Mon gendre", "Mon frère"], correct: 1, points: 200 },
+                    { q: "Quel mois de l'année possède 28 jours dans toutes les cultures ?", choices: ["Février", "Tous les mois", "Avril"], correct: 1, points: 250 },
+                    { q: "Trouvez l'intrus parmi ces formes géométriques de base :", choices: ["Cercle", "Carré", "Triangle", "Ligne droite"], correct: 3, points: 300 },
+                    { q: "Si un chat attrape une souris en 1 minute, combien de chats pour 100 souris en 100 minutes ?", choices: ["100 chats", "1 chat", "10 chats"], correct: 1, points: 350 },
+                    { q: "Quel chiffre vient ensuite : 1, 1, 2, 3, 5, 8, ...", choices: ["11", "13", "12"], correct: 1, points: 420 },
+                    { q: "Combien font la moitié de 2 plus 2 ?", choices: ["2", "3", "1"], correct: 1, points: 500 }
                 ],
                 setupGame: function(container, qData) {
-                    startChrono(this.timer);
+                    startChrono(30);
                     container.innerHTML = `
+                        <div class="round-indicator">Épreuve ${currentQuestionIndex + 1} — Chrono Indépendant : 30s — ${qData.points} pts</div>
                         <p class="game-description">${qData.q}</p>
                         <div class="interactive-area">
-                            ${qData.choices.map((c, i) => `<button class="option-btn" onclick="answerLogique(${i === qData.correct})">${c}</button>`).join('')}
+                            ${qData.choices.map((c, i) => `<button class="option-btn" onclick="answerLogique(${i === qData.correct}, ${qData.points})">${c}</button>`).join('')}
                         </div>
                         <div class="feedback" id="logique-feedback"></div>
                     `;
@@ -1133,24 +1255,24 @@
                 gradient: "linear-gradient(135deg, #eab308, #ca8a04)",
                 borderRadius: "30% 70% 30% 70% / 70% 30% 70% 30%",
                 glow: "rgba(234, 179, 8, 0.4)",
-                timer: 15,
                 questions: [
-                    { clue: "Je suis l'auteur de la comédie dramatique 'Cyrano de Bergerac'.", answer: "edmond rostand" },
-                    { clue: "Je suis le plus grand des grands lacs africains par le volume.", answer: "tanganyika" },
-                    { clue: "Je suis la ville européenne siège de la Cour internationale de justice.", answer: "la haye" },
-                    { clue: "Je suis le polymère naturel principal constituant le bois des arbres.", answer: "cellulose" },
-                    { clue: "Je suis le plus grand océan de la planète.", answer: "pacifique" },
-                    { clue: "Je suis le gaz indispensable à la respiration humaine.", answer: "oxygene" },
-                    { clue: "Je suis le symbole chimique de l'or.", answer: "au" },
-                    { clue: "Je suis la capitale de l'Australie.", answer: "canberra" }
+                    { clue: "Je suis l'auteur de la comédie dramatique 'Cyrano de Bergerac'.", answer: "edmond rostand", points: 100 },
+                    { clue: "Je suis le plus grand des grands lacs africains par le volume.", answer: "tanganyika", points: 140 },
+                    { clue: "Je suis la ville européenne siège de la Cour internationale de justice.", answer: "la haye", points: 180 },
+                    { clue: "Je suis le polymère naturel principal constituant le bois des arbres.", answer: "cellulose", points: 220 },
+                    { clue: "Je suis le plus grand océan de la planète.", answer: "pacifique", points: 270 },
+                    { clue: "Je suis le gaz indispensable à la respiration humaine.", answer: "oxygene", points: 330 },
+                    { clue: "Je suis le symbole chimique de l'or.", answer: "au", points: 400 },
+                    { clue: "Je suis la capitale de l'Australie.", answer: "canberra", points: 500 }
                 ],
                 setupGame: function(container, qData) {
-                    startChrono(this.timer);
+                    startChrono(30);
                     container.innerHTML = `
+                        <div class="round-indicator">Manche ${currentQuestionIndex + 1} — Chrono Indépendant : 30s — ${qData.points} pts</div>
                         <p class="game-description"><em>"Top !"</em></p>
                         <p style="font-size: 0.9rem; font-style:italic; margin-bottom: 10px;">"${qData.clue}"</p>
-                        <input type="text" id="champion-input" class="input-text" placeholder="Votre réponse..." onkeydown="if(event.key === 'Enter') checkChampion('${qData.answer}')">
-                        <div class="interactive-area"><button class="action-btn" onclick="checkChampion('${qData.answer}')">Je sais !</button></div>
+                        <input type="text" id="champion-input" class="input-text" placeholder="Votre réponse..." onkeydown="if(event.key === 'Enter') checkChampion('${qData.answer}', ${qData.points})">
+                        <div class="interactive-area"><button class="action-btn" onclick="checkChampion('${qData.answer}', ${qData.points})">Je sais !</button></div>
                         <div class="feedback" id="champion-feedback"></div>
                     `;
                 }
@@ -1160,28 +1282,79 @@
                 gradient: "linear-gradient(135deg, #0ea5e9, #0284c7)",
                 borderRadius: "25% 75% 25% 75% / 75% 25% 75% 25%",
                 glow: "rgba(14, 165, 233, 0.4)",
-                timer: 15,
                 questions: [
-                    { pre: ["P", "A", "R"], missing: "C", clue: "Enceinte fortifiée autour d'une ville historique." },
-                    { pre: ["T", "E", "R"], missing: "R", clue: "Planète tellurique sur laquelle nous vivons." },
-                    { pre: ["M", "E", "R"], missing: "A", clue: "Étendue d'eau salée plus petite qu'un océan." },
-                    { pre: ["L", "A", "C"], missing: "S", clue: "Grandes pièces d'eau douce entourées de terres." },
-                    { pre: ["V", "O", "L"], missing: "T", clue: "Déplacement aérien d'un oiseau." },
-                    { pre: ["R", "O", "I"], missing: "S", clue: "Souverain régnant sur un royaume." },
-                    { pre: ["F", "E", "R"], missing: "M", clue: "Exploitation agricole." },
-                    { pre: ["J", "E", "U"], missing: "X", clue: "Divertissement, passe-temps." }
+                    { 
+                        word: "ROBOT", 
+                        missingIndices: [1, 3],
+                        clue: "Machine autonome programmable.", 
+                        points: 80 
+                    },
+                    { 
+                        word: "CAPTEUR", 
+                        missingIndices: [2, 4, 6],
+                        clue: "Organe de mesure physique du robot.", 
+                        points: 110 
+                    },
+                    { 
+                        word: "NAVIGATION", 
+                        missingIndices: [2, 5, 7, 9],
+                        clue: "Art de se déplacer d'un point à un autre.", 
+                        points: 140 
+                    },
+                    { 
+                        word: "ALGORITHME", 
+                        missingIndices: [1, 3, 5, 7, 9],
+                        clue: "Suite d'instructions informatiques.", 
+                        points: 180 
+                    },
+                    { 
+                        word: "INCERTITUDE", 
+                        missingIndices: [3, 6, 9],
+                        clue: "Manque de certitude, mesurage d'erreur en capteurs.", 
+                        points: 210 
+                    },
+                    { 
+                        word: "TRAJECTOIRE", 
+                        missingIndices: [2, 4, 7, 9],
+                        clue: "Ligne suivie par un robot en mouvement.", 
+                        points: 240 
+                    },
+                    { 
+                        word: "GRID", 
+                        missingIndices: [1, 2],
+                        clue: "Grille d'occupation de l'espace par le robot.", 
+                        points: 270 
+                    },
+                    { 
+                        word: "OPTIMISATION", 
+                        missingIndices: [1, 3, 6, 8, 10],
+                        clue: "Étape mathématique clé d'ajustement de graphe.", 
+                        points: 300 
+                    }
                 ],
                 setupGame: function(container, qData) {
-                    startChrono(this.timer);
+                    startChrono(30);
+                    let cellsHtml = '';
+                    let missingArray = qData.missingIndices;
+
+                    for (let i = 0; i < qData.word.length; i++) {
+                        if (missingArray.includes(i)) {
+                            cellsHtml += `<div class="slam-cell mystery">?</div>`;
+                        } else {
+                            cellsHtml += `<div class="slam-cell revealed">${qData.word[i]}</div>`;
+                        }
+                    }
+
                     container.innerHTML = `
-                        <p class="game-description">Complétez le mot mystère de 4 lettres !</p>
-                        <div class="slam-grid">
-                            ${qData.pre.map(l => `<div class="slam-cell">${l}</div>`).join('')}
-                            <div class="slam-cell" style="background: var(--accent-cyan); color: white;">?</div>
+                        <div class="round-indicator">Grille ${currentQuestionIndex + 1} (${missingArray.length} cases manquantes) — Chrono : 30s — ${qData.points} pts</div>
+                        <div class="slam-tv-board">
+                            <div class="slam-definition">"${qData.clue}"</div>
+                            <div class="slam-word-row">
+                                ${cellsHtml}
+                            </div>
                         </div>
-                        <p style="font-size:0.8rem; margin-bottom: 8px; font-style:italic;">Indice : "${qData.clue}"</p>
-                        <input type="text" id="slam-letter" class="input-text" placeholder="Lettre..." maxlength="1" style="width: 50%;" onkeydown="if(event.key === 'Enter') checkSlam('${qData.missing}')">
-                        <button class="action-btn" onclick="checkSlam('${qData.missing}')">Slammer !</button>
+                        <input type="text" id="slam-letters-input" class="input-text" placeholder="Entrez les lettres manquantes (ex: AO)..." style="width: 70%; margin-bottom: 0.4rem;" onkeydown="if(event.key === 'Enter') checkSlamMulti('${qData.word}', [${missingArray.join(',')}], ${qData.points})">
+                        <button class="action-btn" onclick="checkSlamMulti('${qData.word}', [${missingArray.join(',')}], ${qData.points})">Slammer !</button>
                         <div class="feedback" id="slam-feedback"></div>
                     `;
                 }
@@ -1192,20 +1365,21 @@
                 borderRadius: "30% 70% 30% 70% / 50% 50% 50% 50%",
                 glow: "rgba(249, 115, 22, 0.4)",
                 questions: [
-                    { q: "Quel instrument de cuisine utilise-t-on pour râper du fromage ?", choices: ["Une passoire", "Une râpe", "Un écumoire"], correct: 1 },
-                    { q: "Quel accessoire protège de la pluie en milieu urbain ?", choices: ["Un parapluie", "Des lunettes de soleil", "Un éventail"], correct: 0 },
-                    { q: "Quel meuble utilise-t-on pour s'asseoir à table ?", choices: ["Un lit", "Une chaise", "Une armoire"], correct: 1 },
-                    { q: "Quel ustensile utilise-t-on pour couper de la viande à table ?", choices: ["Une cuillère", "Un couteau", "Une louche"], correct: 1 },
-                    { q: "Quel appareil ménager conserve les aliments au frais ?", choices: ["Un four", "Un réfrigérateur", "Un grille-pain"], correct: 1 },
-                    { q: "Quel vêtement porte-t-on autour du cou par temps froid ?", choices: ["Une écharpe", "Un short", "Des sandales"], correct: 0 },
-                    { q: "Quel objet utilise-t-on pour écrire sur un tableau noir ?", choices: ["Un feutre", "Une craie", "Un pinceau"], correct: 1 },
-                    { q: "Quel fruit jaune et allongé est très apprécié des singes ?", choices: ["La pomme", "La banane", "La fraise"], correct: 1 }
+                    { q: "Quel instrument de cuisine utilise-t-on pour râper du fromage ?", choices: ["Une passoire", "Une râpe", "Un écumoire"], correct: 1, points: 80 },
+                    { q: "Quel accessoire protège de la pluie en milieu urbain ?", choices: ["Un parapluie", "Des lunettes de soleil", "Un éventail"], correct: 0, points: 110 },
+                    { q: "Quel meuble utilise-t-on pour s'asseoir à table ?", choices: ["Un lit", "Une chaise", "Une armoire"], correct: 1, points: 140 },
+                    { q: "Quel ustensile utilise-t-on pour couper de la viande à table ?", choices: ["Une cuillère", "Un couteau", "Une louche"], correct: 1, points: 180 },
+                    { q: "Quel appareil ménager conserve les aliments au frais ?", choices: ["Un four", "Un réfrigérateur", "Un grille-pain"], correct: 1, points: 220 },
+                    { q: "Quel vêtement porte-t-on autour du cou par temps froid ?", choices: ["Une écharpe", "Un short", "Des sandales"], correct: 0, points: 260 },
+                    { q: "Quel objet utilise-t-on pour écrire sur un tableau noir ?", choices: ["Un feutre", "Une craie", "Un pinceau"], correct: 1, points: 300 },
+                    { q: "Quel fruit jaune et allongé est très apprécié des singes ?", choices: ["La pomme", "La banane", "La fraise"], correct: 1, points: 350 }
                 ],
                 setupGame: function(container, qData) {
                     container.innerHTML = `
+                        <div class="round-indicator">Duel ${currentQuestionIndex + 1} — ${qData.points} pts</div>
                         <p class="game-description">${qData.q}</p>
                         <div class="interactive-area">
-                            ${qData.choices.map((c, i) => `<button class="option-btn" onclick="answerDuel(${i === qData.correct})">${c}</button>`).join('')}
+                            ${qData.choices.map((c, i) => `<button class="option-btn" onclick="answerDuel(${i === qData.correct}, ${qData.points})">${c}</button>`).join('')}
                         </div>
                         <div class="feedback" id="duel-feedback"></div>
                     `;
@@ -1217,21 +1391,22 @@
                 borderRadius: "50% 50% 50% 50% / 30% 30% 70% 70%",
                 glow: "rgba(22, 163, 74, 0.4)",
                 questions: [
-                    { q: "Quel auteur dramatique français est l'auteur du 'Malade imaginaire' ?", answer: "moliere" },
-                    { q: "Quel roi de France a été surnommé le Roi-Soleil ?", answer: "louis xiv" },
-                    { q: "Quelle est la capitale de la Belgique ?", answer: "bruxelles" },
-                    { q: "Quel est l'élément chimique de symbole O ?", answer: "oxygene" },
-                    { q: "Dans quelle ville se trouve la tour Eiffel ?", answer: "paris" },
-                    { q: "Quel océan borde la côte est des États-Unis ?", answer: "atlantique" },
-                    { q: "Combien de côtés possède un hexagone ?", answer: "6" },
-                    { q: "Quel est le métal précieux de symbole Au ?", answer: "or" }
+                    { q: "Quel auteur dramatique français est l'auteur du 'Malade imaginaire' ?", answer: "moliere", points: 100 },
+                    { q: "Quel roi de France a été surnommé le Roi-Soleil ?", answer: "louis xiv", points: 150 },
+                    { q: "Quelle est la capitale de la Belgique ?", answer: "bruxelles", points: 200 },
+                    { q: "Quel est l'élément chimique de symbole O ?", answer: "oxygene", points: 250 },
+                    { q: "Dans quelle ville se trouve la tour Eiffel ?", answer: "paris", points: 300 },
+                    { q: "Quel océan borde la côte est des États-Unis ?", answer: "atlantique", points: 380 },
+                    { q: "Combien de côtés possède un hexagone ?", answer: "6", points: 450 },
+                    { q: "Quel est le métal précieux de symbole Au ?", answer: "or", points: 600 }
                 ],
                 setupGame: function(container, qData) {
                     container.innerHTML = `
+                        <div class="round-indicator">Banco Étape ${currentQuestionIndex + 1} — ${qData.points} pts</div>
                         <p class="game-description">Question Banco ! Répondez correctement.</p>
                         <p style="font-size: 0.9rem; margin-bottom: 10px; font-weight: 600;">"${qData.q}"</p>
-                        <input type="text" id="mille-input" class="input-text" placeholder="Votre réponse finale..." onkeydown="if(event.key === 'Enter') checkMille('${qData.answer}')">
-                        <button class="action-btn" onclick="checkMille('${qData.answer}')">Proposer</button>
+                        <input type="text" id="mille-input" class="input-text" placeholder="Votre réponse finale..." onkeydown="if(event.key === 'Enter') checkMille('${qData.answer}', ${qData.points})">
+                        <button class="action-btn" onclick="checkMille('${qData.answer}', ${qData.points})">Proposer</button>
                         <div class="feedback" id="mille-feedback"></div>
                     `;
                 }
@@ -1241,73 +1416,76 @@
                 gradient: "linear-gradient(135deg, #e11d48, #be123c)",
                 borderRadius: "30% 70% 70% 30% / 30% 30% 70% 70%",
                 glow: "rgba(225, 29, 72, 0.4)",
-                timer: 15,
                 questions: [
-                    { q: "Quel fleuve traverse la ville de Nantes avant de se jeter dans l'océan ?", choices: ["La Seine", "La Loire", "La Garonne"], correct: 1 },
-                    { q: "Dans quelle région française se trouve le célèbre Mont-Saint-Michel ?", choices: ["La Normandie", "La Bretagne", "L'Occitanie"], correct: 0 },
-                    { q: "Quel est le plus grand fleuve de France par son débit ?", choices: ["Le Rhône", "La Loire", "La Seine"], correct: 1 },
-                    { q: "Quelle île méditerranéenne est surnommée l'Île de Beauté ?", choices: ["La Corse", "La Sardaigne", "La Sicile"], correct: 0 },
-                    { q: "Quel sommet montagneux est le point culminant des Alpes ?", choices: ["Le Mont Blanc", "Le Cervin", "Le Pic du Midi"], correct: 0 },
-                    { q: "Quelle ville française est traversée par la Garonne et célèbre pour son vin ?", choices: ["Bordeaux", "Lyon", "Marseille"], correct: 0 },
-                    { q: "Quel canal relie la mer Méditerranée à l'océan Atlantique en France ?", choices: ["Le canal du Midi", "Le canal de Suez", "Le canal de Panama"], correct: 0 },
-                    { q: "Quel département français porte le numéro 75 ?", choices: ["Paris", "Rhône", "Bouches-du-Rhône"], correct: 0 }
+                    { q: "Quel fleuve traverse la ville de Nantes avant de se jeter dans l'océan ?", choices: ["La Seine", "La Loire", "La Garonne"], correct: 1, points: 100 },
+                    { q: "Dans quelle région française se trouve le célèbre Mont-Saint-Michel ?", choices: ["La Normandie", "La Bretagne", "L'Occitanie"], correct: 0, points: 140 },
+                    { q: "Quel est le plus grand fleuve de France par son débit ?", choices: ["Le Rhône", "La Loire", "La Seine"], correct: 1, points: 180 },
+                    { q: "Quelle île méditerranéenne est surnommée l'Île de Beauté ?", choices: ["La Corse", "La Sardaigne", "La Sicile"], correct: 0, points: 220 },
+                    { q: "Quel sommet montagneux est le point culminant des Alpes ?", choices: ["Le Mont Blanc", "Le Cervin", "Le Pic du Midi"], correct: 0, points: 270 },
+                    { q: "Quelle ville française est traversée par la Garonne et célèbre pour son vin ?", choices: ["Bordeaux", "Lyon", "Marseille"], correct: 0, points: 330 },
+                    { q: "Quel canal relie la mer Méditerranée à l'océan Atlantique en France ?", choices: ["Le canal du Midi", "Le canal de Suez", "Le canal de Panama"], correct: 0, points: 400 },
+                    { q: "Quel département français porte le numéro 75 ?", choices: ["Paris", "Rhône", "Bouches-du-Rhône"], correct: 0, points: 500 }
                 ],
                 setupGame: function(container, qData) {
-                    startChrono(this.timer);
+                    startChrono(30);
                     container.innerHTML = `
+                        <div class="round-indicator">Vol Hélico ${currentQuestionIndex + 1} — Chrono Indépendant : 30s — ${qData.points} pts</div>
                         <p class="game-description">${qData.q}</p>
                         <div class="interactive-area">
-                            ${qData.choices.map((c, i) => `<button class="option-btn" onclick="answerCarte(${i === qData.correct})">${c}</button>`).join('')}
+                            ${qData.choices.map((c, i) => `<button class="option-btn" onclick="answerCarte(${i === qData.correct}, ${qData.points})">${c}</button>`).join('')}
                         </div>
                         <div class="feedback" id="carte-feedback"></div>
                     `;
                 }
             },
-            'chiffres-lettres': {
-                title: "Des chiffres et des lettres",
-                gradient: "linear-gradient(135deg, #1e293b, #3b82f6)",
-                borderRadius: "45% 45% 15% 15% / 20% 20% 80% 80%",
+            'memory-flash': {
+                title: "Memory Flash",
+                gradient: "linear-gradient(135deg, #3b82f6, #1d4ed8)",
+                borderRadius: "40% 60% 70% 30% / 40% 50% 60% 50%",
                 glow: "rgba(59, 130, 246, 0.4)",
-                timer: 30,
-                questions: [
-                    { type: "chiffres", numbers: [3, 6, 9, 50], target: 125, formula: "((50*3)-9)-6" },
-                    { type: "lettres", letters: ["S", "Y", "N", "T", "H", "E", "S"], target: "SYNTHESE" },
-                    { type: "chiffres", numbers: [2, 4, 10, 100], target: 204, formula: "(100*2)+4" },
-                    { type: "lettres", letters: ["J", "E", "U", "X", "T", "V"], target: "JEUX" },
-                    { type: "chiffres", numbers: [1, 5, 25, 75], target: 368, formula: "(75*5)+(25-1)" },
-                    { type: "lettres", letters: ["P", "A", "R", "I", "S"], target: "PARIS" },
-                    { type: "chiffres", numbers: [2, 3, 8, 50], target: 416, formula: "(50*8)+(3*2)" },
-                    { type: "lettres", letters: ["C", "H", "A", "M", "P"], target: "CHAMP" }
-                ],
+                questions: Array.from({length: 8}, (_, i) => ({ id: i, points: (i + 1) * 100, level: i + 1 })),
                 setupGame: function(container, qData) {
-                    startChrono(this.timer);
-                    if (qData.type === "chiffres") {
-                        container.innerHTML = `
-                            <p class="game-description"><strong>Le compte est bon !</strong> Formule :</p>
-                            <div class="plaquette-container">
-                                ${qData.numbers.map(n => `<div class="plaquette">${n}</div>`).join('')}
-                                <div class="plaquette target">Cible: ${qData.target}</div>
-                            </div>
-                            <input type="text" id="cdl-input" class="input-text" placeholder="Formule (ex: ((50*3)-9)-6)" onkeydown="if(event.key === 'Enter') checkCdlChiffres('${qData.formula}')">
-                            <button class="action-btn" onclick="checkCdlChiffres('${qData.formula}')">Soumettre</button>
-                            <div class="feedback" id="cdl-feedback"></div>
-                        `;
-                    } else {
-                        container.innerHTML = `
-                            <p class="game-description"><strong>Le mot le plus long !</strong></p>
-                            <div class="plaquette-container">
-                                ${qData.letters.map(l => `<div class="plaquette">${l}</div>`).join('')}
-                            </div>
-                            <input type="text" id="cdl-input" class="input-text" placeholder="Entrez le mot..." onkeydown="if(event.key === 'Enter') checkCdlLettres('${qData.target}')">
-                            <button class="action-btn" onclick="checkCdlLettres('${qData.target}')">Soumettre</button>
-                            <div class="feedback" id="cdl-feedback"></div>
-                        `;
-                    }
+                    startChrono(25);
+                    let sequenceLength = 2 + Math.floor(qData.level / 2);
+                    container.innerHTML = `
+                        <div class="round-indicator">Niveau Mémoire ${qData.level} — Chrono : 25s — ${qData.points} pts</div>
+                        <p class="game-description" id="memory-status">Mémorisez la séquence lumineuse...</p>
+                        <div class="memory-grid" id="memory-grid">
+                            <div class="memory-tile" onclick="clickMemoryTile(0)"></div>
+                            <div class="memory-tile" onclick="clickMemoryTile(1)"></div>
+                            <div class="memory-tile" onclick="clickMemoryTile(2)"></div>
+                            <div class="memory-tile" onclick="clickMemoryTile(3)"></div>
+                            <div class="memory-tile" onclick="clickMemoryTile(4)"></div>
+                            <div class="memory-tile" onclick="clickMemoryTile(5)"></div>
+                            <div class="memory-tile" onclick="clickMemoryTile(6)"></div>
+                            <div class="memory-tile" onclick="clickMemoryTile(7)"></div>
+                            <div class="memory-tile" onclick="clickMemoryTile(8)"></div>
+                        </div>
+                        <div class="feedback" id="memory-feedback"></div>
+                    `;
+                    initMemoryRound(sequenceLength, qData.points);
+                }
+            },
+            'reflexes-express': {
+                title: "Réflexes Express",
+                gradient: "linear-gradient(135deg, #10b981, #047857)",
+                borderRadius: "30% 70% 50% 50% / 50% 30% 70% 30%",
+                glow: "rgba(16, 185, 129, 0.4)",
+                questions: Array.from({length: 8}, (_, i) => ({ id: i, points: (i + 1) * 90 })),
+                setupGame: function(container, qData) {
+                    container.innerHTML = `
+                        <div class="round-indicator">Manche Réflexes ${currentQuestionIndex + 1} / ${totalQuestionsPerGame} — ${qData.points} pts</div>
+                        <p class="game-description">Cliquez dès que la boîte devient ROUGE ! Ne soyez pas trop en avance.</p>
+                        <div class="reaction-target-box" id="reaction-box" onclick="clickReactionBox(${qData.points})">Préparez-vous... Cliquez pour démarrer</div>
+                        <div class="feedback" id="reaction-feedback"></div>
+                    `;
+                    setupReactionTest();
                 }
             }
         };
 
         function selectAvatarOption(avatar, element) {
+            playSound('click');
             selectedAvatar = avatar;
             document.querySelectorAll('.avatar-option').forEach(opt => opt.classList.remove('selected'));
             element.classList.add('selected');
@@ -1380,6 +1558,7 @@
         }
 
         function selectExistingProfile(username, avatar) {
+            playSound('click');
             currentPlayer.username = username;
             currentPlayer.avatar = avatar;
             
@@ -1394,6 +1573,7 @@
         }
 
         function saveUserProfile() {
+            playSound('click');
             const usernameInput = document.getElementById('username-input').value.trim();
             if (usernameInput === "") {
                 notify("Saisie incomplète", "Veuillez saisir un pseudo !", "warning");
@@ -1404,7 +1584,7 @@
             for (let p of profiles) {
                 let similarity = getSimilarityPercentage(p.username, usernameInput);
                 if (similarity >= 0.8) {
-                    notify("Profil trop similaire", `Le pseudo est trop proche de "${p.username}" (${Math.round(similarity * 100)}% de similarité). La similarité ne doit pas atteindre 80%[cite: 1]. Veuillez choisir un autre pseudo.`, "error");
+                    notify("Profil trop similaire", `Le pseudo est trop proche de "${p.username}" (${Math.round(similarity * 100)}% de similarité). Veuillez choisir un autre pseudo.`, "error");
                     return;
                 }
             }
@@ -1424,12 +1604,14 @@
         }
 
         function openPauseMenu() {
+            playSound('click');
             isPaused = true;
             stopChrono();
             document.getElementById('pause-overlay').style.display = 'flex';
         }
 
         function resumeGame() {
+            playSound('click');
             isPaused = false;
             document.getElementById('pause-overlay').style.display = 'none';
             if (gamesData[activeGame].timer && timeLeft > 0) {
@@ -1438,6 +1620,7 @@
         }
 
         function quitToHome() {
+            playSound('click');
             isPaused = false;
             stopChrono();
             document.getElementById('pause-overlay').style.display = 'none';
@@ -1452,6 +1635,7 @@
         }
 
         async function deleteMyScore() {
+            playSound('click');
             await removeMyScoreFromServer(activeGame, currentPlayer.username);
         }
 
@@ -1485,6 +1669,8 @@
         }
 
         function selectGame(gameId) {
+            playSound('click');
+            stopChrono();
             activeGame = gameId;
             localStorage.setItem('hub_activeGame', activeGame);
 
@@ -1535,11 +1721,13 @@
 
         function stopChrono() {
             clearInterval(timerInterval);
+            timerInterval = null;
             const timerContainer = document.getElementById('game-timer-container');
             if(timerContainer) timerContainer.style.display = 'none';
         }
 
         function triggerTimeOut() {
+            playSound('error');
             const feedback = document.querySelector('.feedback');
             if (feedback) {
                 feedback.innerHTML = "⏱️ Temps écoulé ! Fin de session.";
@@ -1552,6 +1740,7 @@
         function handleAnswer(isCorrect, pointsAwarded) {
             stopChrono();
             if (isCorrect) {
+                playSound('success');
                 sessionScore += pointsAwarded;
                 document.getElementById('global-score').innerText = sessionScore;
                 currentQuestionIndex++;
@@ -1561,18 +1750,19 @@
                     setTimeout(() => gameOver(true), 1000);
                 }
             } else {
+                playSound('error');
                 setTimeout(() => gameOver(false), 1000);
             }
         }
 
         function loadNextQuestion() {
+            stopChrono();
             const contentElement = document.getElementById('game-content');
             const data = gamesData[activeGame];
             contentElement.classList.add('fade-out');
             
             setTimeout(() => {
                 contentElement.innerHTML = `
-                    <div class="round-indicator">Question ${currentQuestionIndex + 1} / ${currentRoundQuestions.length}</div>
                     <h2 class="game-title">${data.title}</h2>
                 `;
                 const gameContainer = document.createElement('div');
@@ -1621,13 +1811,13 @@
             loadNextQuestion();
         }
 
-        function checkMidi(correct) {
+        function checkMidi(correct, pts) {
             const val = normalizeString(document.getElementById('midi-input').value);
             const feedback = document.getElementById('midi-feedback');
             if(val === normalizeString(correct)) {
-                feedback.innerHTML = "🌟 Trouvé ! +100pts";
+                feedback.innerHTML = `🌟 Trouvé ! +${pts}pts`;
                 feedback.style.color = "var(--accent-green)";
-                handleAnswer(true, 100);
+                handleAnswer(true, pts);
             } else {
                 feedback.innerHTML = `❌ Attendu : ${correct}`;
                 feedback.style.color = "var(--accent-red)";
@@ -1635,12 +1825,12 @@
             }
         }
 
-        function answerMillion(isCorrect) {
+        function answerMillion(isCorrect, pts) {
             const feedback = document.getElementById('million-feedback');
             if(isCorrect) {
-                feedback.innerHTML = "💰 Correct ! +100pts";
+                feedback.innerHTML = `💰 Correct ! +${pts}pts`;
                 feedback.style.color = "var(--accent-green)";
-                handleAnswer(true, 100);
+                handleAnswer(true, pts);
             } else {
                 feedback.innerHTML = "❌ Mauvais choix ! Élimination.";
                 feedback.style.color = "var(--accent-red)";
@@ -1648,12 +1838,12 @@
             }
         }
 
-        function answerConcours(isCorrect, answer) {
+        function answerConcours(isCorrect, answer, pts) {
             const feedback = document.getElementById('concours-feedback');
             if(isCorrect) {
-                feedback.innerHTML = "🏆 Bravo ! +80pts";
+                feedback.innerHTML = `🏆 Bravo ! +${pts}pts`;
                 feedback.style.color = "var(--accent-green)";
-                handleAnswer(true, 80);
+                handleAnswer(true, pts);
             } else {
                 feedback.innerHTML = `❌ Erreur. Réponse : ${answer}`;
                 feedback.style.color = "var(--accent-red)";
@@ -1661,43 +1851,13 @@
             }
         }
 
-        function spinWheel() {
-            const wheel = document.getElementById('wheel');
-            const feedback = document.getElementById('wheel-feedback');
-            const randomDegree = Math.floor(Math.random() * 360) + 1440;
-            wheel.style.transform = `rotate(${randomDegree}deg)`;
-            
-            setTimeout(() => {
-                const wins = ["100 pts", "Banqueroute !", "50 pts", "Banqueroute !", "200 pts"];
-                const result = wins[Math.floor(Math.random() * wins.length)];
-                
-                if (result.includes("100")) {
-                    feedback.innerHTML = `🎉 +100 points !`;
-                    feedback.style.color = "var(--accent-green)";
-                    handleAnswer(true, 100);
-                } else if (result.includes("200")) {
-                    feedback.innerHTML = `🎉 Jackpot +200 points !`;
-                    feedback.style.color = "var(--accent-green)";
-                    handleAnswer(true, 200);
-                } else if (result.includes("50")) {
-                    feedback.innerHTML = `👍 +50 points !`;
-                    feedback.style.color = "var(--accent-green)";
-                    handleAnswer(true, 50);
-                } else {
-                    feedback.innerHTML = `💥 Banqueroute !`;
-                    feedback.style.color = "var(--accent-red)";
-                    handleAnswer(false, 0);
-                }
-            }, 2500);
-        }
-
-        function checkLyrics(correct) {
+        function checkLyrics(correct, pts) {
             const val = normalizeString(document.getElementById('lyrics-input').value);
             const feedback = document.getElementById('lyrics-feedback');
             if (val === normalizeString(correct)) {
-                feedback.innerHTML = "🎤 Validé ! +100pts";
+                feedback.innerHTML = `🎤 Validé ! +${pts}pts`;
                 feedback.style.color = "var(--accent-green)";
-                handleAnswer(true, 100);
+                handleAnswer(true, pts);
             } else {
                 feedback.innerHTML = `❌ Suite : "${correct}"`;
                 feedback.style.color = "var(--accent-red)";
@@ -1705,12 +1865,12 @@
             }
         }
 
-        function answerTlmvpsp(isCorrect) {
+        function answerTlmvpsp(isCorrect, pts) {
             const feedback = document.getElementById('tlm-feedback');
             if(isCorrect) {
-                feedback.innerHTML = "🤩 Parfait ! +120pts";
+                feedback.innerHTML = `🤩 Parfait ! +${pts}pts`;
                 feedback.style.color = "var(--accent-green)";
-                handleAnswer(true, 120);
+                handleAnswer(true, pts);
             } else {
                 feedback.innerHTML = "❌ Faux !";
                 feedback.style.color = "var(--accent-red)";
@@ -1718,28 +1878,31 @@
             }
         }
 
-        function drawBall() {
+        function drawBall(pts) {
+            playSound('spin');
             const feedback = document.getElementById('ball-feedback');
-            const isBlack = Math.random() < 0.2; 
+            const isBlack = Math.random() < 0.22; 
             
-            if (!isBlack) {
-                feedback.innerHTML = "🟢 Boule Verte ! +100pts";
-                feedback.style.color = "var(--accent-green)";
-                handleAnswer(true, 100);
-            } else {
-                feedback.innerHTML = "⚫ Boule Noire ! Élimination !";
-                feedback.style.color = "var(--accent-red)";
-                handleAnswer(false, 0);
-            }
+            setTimeout(() => {
+                if (!isBlack) {
+                    feedback.innerHTML = `🟢 Boule Verte ! +${pts}pts`;
+                    feedback.style.color = "var(--accent-green)";
+                    handleAnswer(true, pts);
+                } else {
+                    feedback.innerHTML = "⚫ Boule Noire ! Élimination !";
+                    feedback.style.color = "var(--accent-red)";
+                    handleAnswer(false, 0);
+                }
+            }, 1000);
         }
 
-        function checkMdp(correct) {
+        function checkMdp(correct, pts) {
             const val = normalizeString(document.getElementById('mdp-input').value);
             const feedback = document.getElementById('mdp-feedback');
             if (val === normalizeString(correct)) {
-                feedback.innerHTML = "🔑 Validé ! +100pts";
+                feedback.innerHTML = `🔑 Validé ! +${pts}pts`;
                 feedback.style.color = "var(--accent-green)";
-                handleAnswer(true, 100);
+                handleAnswer(true, pts);
             } else {
                 feedback.innerHTML = `❌ Solution : ${correct}`;
                 feedback.style.color = "var(--accent-red)";
@@ -1747,12 +1910,12 @@
             }
         }
 
-        function answerLogique(isCorrect) {
+        function answerLogique(isCorrect, pts) {
             const feedback = document.getElementById('logique-feedback');
             if (isCorrect) {
-                feedback.innerHTML = "🧠 Logique ! +100pts";
+                feedback.innerHTML = `🧠 Logique ! +${pts}pts`;
                 feedback.style.color = "var(--accent-green)";
-                handleAnswer(true, 100);
+                handleAnswer(true, pts);
             } else {
                 feedback.innerHTML = "❌ Erreur !";
                 feedback.style.color = "var(--accent-red)";
@@ -1760,13 +1923,13 @@
             }
         }
 
-        function checkChampion(correct) {
+        function checkChampion(correct, pts) {
             const val = normalizeString(document.getElementById('champion-input').value);
             const feedback = document.getElementById('champion-feedback');
             if (val.includes(normalizeString(correct))) {
-                feedback.innerHTML = "🔔 Top ! +130pts";
+                feedback.innerHTML = `🔔 Top ! +${pts}pts`;
                 feedback.style.color = "var(--accent-green)";
-                handleAnswer(true, 130);
+                handleAnswer(true, pts);
             } else {
                 feedback.innerHTML = `❌ Réponse : ${correct}`;
                 feedback.style.color = "var(--accent-red)";
@@ -1774,26 +1937,33 @@
             }
         }
 
-        function checkSlam(missing) {
-            const letter = normalizeString(document.getElementById('slam-letter').value);
+        function checkSlamMulti(word, missingIndices, pts) {
+            const inputVal = normalizeString(document.getElementById('slam-letters-input').value);
             const feedback = document.getElementById('slam-feedback');
-            if (letter === normalizeString(missing)) {
-                feedback.innerHTML = "🧩 SLAM ! +120pts";
+            
+            let expectedLetters = "";
+            for (let idx of missingIndices) {
+                expectedLetters += word[idx];
+            }
+            expectedLetters = normalizeString(expectedLetters);
+
+            if (inputVal === expectedLetters) {
+                feedback.innerHTML = `🧩 SLAM Parfait ! +${pts}pts`;
                 feedback.style.color = "var(--accent-green)";
-                handleAnswer(true, 120);
+                handleAnswer(true, pts);
             } else {
-                feedback.innerHTML = `❌ Lettre : ${missing}`;
+                feedback.innerHTML = `❌ Erreur ! Attendu : "${expectedLetters.toUpperCase()}"`;
                 feedback.style.color = "var(--accent-red)";
                 handleAnswer(false, 0);
             }
         }
 
-        function answerDuel(isCorrect) {
+        function answerDuel(isCorrect, pts) {
             const feedback = document.getElementById('duel-feedback');
             if (isCorrect) {
-                feedback.innerHTML = "👨‍👩‍👧‍👦 Gagné ! +80pts";
+                feedback.innerHTML = `👨‍👩‍👧‍👦 Gagné ! +${pts}pts`;
                 feedback.style.color = "var(--accent-green)";
-                handleAnswer(true, 80);
+                handleAnswer(true, pts);
             } else {
                 feedback.innerHTML = "❌ Échec.";
                 feedback.style.color = "var(--accent-red)";
@@ -1801,13 +1971,13 @@
             }
         }
 
-        function checkMille(correct) {
+        function checkMille(correct, pts) {
             const val = normalizeString(document.getElementById('mille-input').value);
             const feedback = document.getElementById('mille-feedback');
             if (val.includes(normalizeString(correct))) {
-                feedback.innerHTML = "📻 Banco ! +150pts";
+                feedback.innerHTML = `📻 Banco ! +${pts}pts`;
                 feedback.style.color = "var(--accent-green)";
-                handleAnswer(true, 150);
+                handleAnswer(true, pts);
             } else {
                 feedback.innerHTML = `❌ Attendu : ${correct}`;
                 feedback.style.color = "var(--accent-red)";
@@ -1815,12 +1985,12 @@
             }
         }
 
-        function answerCarte(isCorrect) {
+        function answerCarte(isCorrect, pts) {
             const feedback = document.getElementById('carte-feedback');
             if (isCorrect) {
-                feedback.innerHTML = "🚁 Trouvé ! +110pts";
+                feedback.innerHTML = `🚁 Trouvé ! +${pts}pts`;
                 feedback.style.color = "var(--accent-green)";
-                handleAnswer(true, 110);
+                handleAnswer(true, pts);
             } else {
                 feedback.innerHTML = "❌ Erreur !";
                 feedback.style.color = "var(--accent-red)";
@@ -1828,31 +1998,147 @@
             }
         }
 
-        function checkCdlChiffres(formula) {
-            const val = document.getElementById('cdl-input').value.replace(/\s+/g, '');
-            const feedback = document.getElementById('cdl-feedback');
-            if (val === formula) {
-                feedback.innerHTML = "🔢 Bon ! +150pts";
-                feedback.style.color = "var(--accent-green)";
-                handleAnswer(true, 150);
+        // --- Logique du mini-jeu Memory Flash ---
+        let memorySequence = [];
+        let playerMemoryIndex = 0;
+        let memoryInputActive = false;
+        let currentMemoryPoints = 100;
+
+        function initMemoryRound(length, pts) {
+            currentMemoryPoints = pts;
+            memorySequence = [];
+            playerMemoryIndex = 0;
+            memoryInputActive = false;
+
+            for (let i = 0; i < length; i++) {
+                memorySequence.push(Math.floor(Math.random() * 9));
+            }
+
+            playMemorySequence();
+        }
+
+        function playMemorySequence() {
+            let i = 0;
+            const status = document.getElementById('memory-status');
+            if(status) status.innerText = "Mémorisez la séquence lumineuse...";
+            
+            let interval = setInterval(() => {
+                if (i > 0) {
+                    let prevTile = document.querySelectorAll('.memory-tile')[memorySequence[i - 1]];
+                    if(prevTile) prevTile.classList.remove('active');
+                }
+                if (i < memorySequence.length) {
+                    let tile = document.querySelectorAll('.memory-tile')[memorySequence[i]];
+                    if(tile) {
+                        tile.classList.add('active');
+                        playSound('click');
+                    }
+                    i++;
+                } else {
+                    clearInterval(interval);
+                    setTimeout(() => {
+                        let tiles = document.querySelectorAll('.memory-tile');
+                        tiles.forEach(t => t.classList.remove('active'));
+                        memoryInputActive = true;
+                        if(status) status.innerText = "À vous ! Reproduisez la séquence.";
+                    }, 500);
+                }
+            }, 700);
+        }
+
+        function clickMemoryTile(index) {
+            if (!memoryInputActive) return;
+            playSound('click');
+            let tile = document.querySelectorAll('.memory-tile')[index];
+            tile.classList.add('flash');
+            setTimeout(() => tile.classList.remove('flash'), 200);
+
+            const feedback = document.getElementById('memory-feedback');
+
+            if (index === memorySequence[playerMemoryIndex]) {
+                playerMemoryIndex++;
+                if (playerMemoryIndex === memorySequence.length) {
+                    memoryInputActive = false;
+                    if(feedback) {
+                        feedback.innerHTML = `✨ Séquence réussie ! +${currentMemoryPoints}pts`;
+                        feedback.style.color = "var(--accent-green)";
+                    }
+                    handleAnswer(true, currentMemoryPoints);
+                }
             } else {
-                feedback.innerHTML = `❌ Solution : ${formula}`;
-                feedback.style.color = "var(--accent-red)";
+                memoryInputActive = false;
+                if(feedback) {
+                    feedback.innerHTML = `❌ Erreur dans la séquence !`;
+                    feedback.style.color = "var(--accent-red)";
+                }
                 handleAnswer(false, 0);
             }
         }
 
-        function checkCdlLettres(target) {
-            const val = normalizeString(document.getElementById('cdl-input').value);
-            const feedback = document.getElementById('cdl-feedback');
-            if (val === normalizeString(target)) {
-                feedback.innerHTML = "🔠 Mot le plus long ! +150pts";
-                feedback.style.color = "var(--accent-green)";
-                handleAnswer(true, 150);
-            } else {
-                feedback.innerHTML = `❌ Mot : ${target}`;
-                feedback.style.color = "var(--accent-red)";
+        // --- Logique du mini-jeu Réflexes Express ---
+        let reactionTimeout = null;
+        let reactionStartTime = 0;
+        let reactionState = 'waiting'; // waiting, ready, finished
+
+        function setupReactionTest() {
+            reactionState = 'waiting';
+            const box = document.getElementById('reaction-box');
+            const feedback = document.getElementById('reaction-feedback');
+            if(box) {
+                box.innerText = "Préparez-vous... Cliquez ici pour lancer le signal";
+                box.className = "reaction-target-box";
+            }
+            if(feedback) feedback.innerHTML = "";
+        }
+
+        function clickReactionBox(pts) {
+            const box = document.getElementById('reaction-box');
+            const feedback = document.getElementById('reaction-feedback');
+
+            if (reactionState === 'waiting') {
+                playSound('click');
+                reactionState = 'running';
+                box.innerText = "Patientez... Ne cliquez pas encore !";
+                
+                let randomDelay = 1500 + Math.random() * 2500;
+                reactionTimeout = setTimeout(() => {
+                    reactionState = 'ready';
+                    box.innerText = "CLIQUEZ MAINTENANT !";
+                    box.className = "reaction-target-box ready";
+                    reactionStartTime = performance.now();
+                }, randomDelay);
+
+            } else if (reactionState === 'running') {
+                clearTimeout(reactionTimeout);
+                reactionState = 'finished';
+                playSound('error');
+                box.className = "reaction-target-box";
+                if(feedback) {
+                    feedback.innerHTML = `❌ Faux départ ! Trop impatient.`;
+                    feedback.style.color = "var(--accent-red)";
+                }
                 handleAnswer(false, 0);
+
+            } else if (reactionState === 'ready') {
+                let reactionTime = performance.now() - reactionStartTime;
+                reactionState = 'finished';
+                box.className = "reaction-target-box";
+                
+                if (reactionTime < 600) {
+                    playSound('success');
+                    if(feedback) {
+                        feedback.innerHTML = `⚡ Éclair ! Temps : ${Math.round(reactionTime)}ms. +${pts}pts`;
+                        feedback.style.color = "var(--accent-green)";
+                    }
+                    handleAnswer(true, pts);
+                } else {
+                    playSound('error');
+                    if(feedback) {
+                        feedback.innerHTML = `⏱️ Trop lent ! Temps : ${Math.round(reactionTime)}ms.`;
+                        feedback.style.color = "var(--accent-red)";
+                    }
+                    handleAnswer(false, 0);
+                }
             }
         }
 
@@ -1870,7 +2156,6 @@
                 selectGame(activeGame);
             }
 
-            // Écoute des changements de stockage pour mettre à jour en direct les classements si plusieurs onglets/appareils interagissent
             window.addEventListener('storage', (e) => {
                 if (e.key && e.key.startsWith('cloud_leaderboard_')) {
                     loadLeaderboard();
